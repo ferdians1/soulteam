@@ -1,35 +1,95 @@
-.project-page-brand {
-    display: flex;
-    align-items: center;
-    gap: 16px;
+.projects-page {
+    color-scheme: light;
+    background: #f5f8fc;
+    color: #17243a;
 }
 
-.back-link {
-    display: inline-grid;
-    align-items: center;
-    justify-items: center;
-    width: 36px;
-    height: 36px;
-    border: 1px solid rgba(115, 193, 255, 0.22);
-    border-radius: 50%;
-    color: #4ed1ff;
-    transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+.projects-page .navbar {
+    border-bottom-color: #e5eaf1;
+    background: rgba(255, 255, 255, 0.92);
+    box-shadow: 0 8px 26px rgba(27, 44, 71, 0.06);
 }
 
-.back-link:hover {
-    border-color: #4ed1ff;
-    color: #ffffff;
-    background: rgba(15, 66, 104, 0.9);
+.projects-page .logo {
+    color: #17243a;
 }
 
-.back-link svg {
-    width: 18px;
-    height: 18px;
-    fill: none;
-    stroke: currentColor;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    stroke-width: 1.8;
+.projects-page .desktop-nav a {
+    color: #59677b;
+}
+
+.projects-page .desktop-nav a:hover,
+.projects-page .desktop-nav a.active {
+    color: #17243a;
+}
+
+.projects-page .desktop-nav a.active::after {
+    background: #1485d4;
+    box-shadow: 0 0 10px rgba(20, 133, 212, 0.3);
+}
+
+.projects-page .menu-button span {
+    background: #17243a;
+}
+
+.projects-page .mobile-nav {
+    border-bottom: 1px solid #e5eaf1;
+    background: rgba(255, 255, 255, 0.98);
+}
+
+.projects-page .mobile-nav a {
+    color: #526176;
+    border-bottom-color: #e7ecf2;
+}
+
+.projects-page .mobile-nav a.active {
+    color: #17243a;
+    border-bottom-color: #1485d4;
+}
+
+.projects-page .projects-section {
+    background:
+        radial-gradient(ellipse at 50% 5%, rgba(86, 164, 232, 0.1), transparent 55%),
+        linear-gradient(180deg, #f8fafd 0%, #f1f5fa 100%);
+}
+
+.projects-page .section-heading span {
+    color: #1879bb;
+}
+
+.projects-page .section-heading h1,
+.projects-page .section-heading h2 {
+    color: #17243a;
+}
+
+.projects-page .section-heading p {
+    color: #5d6b7e;
+}
+
+.projects-page .project-card {
+    border-color: #e3e9f1;
+    background: #ffffff;
+    box-shadow: 0 15px 40px rgba(31, 51, 79, 0.08);
+}
+
+.projects-page .project-card:hover {
+    box-shadow: 0 22px 48px rgba(31, 51, 79, 0.14);
+}
+
+.projects-page .project-card small {
+    color: #1879bb;
+}
+
+.projects-page .project-number {
+    color: rgba(25, 53, 87, 0.08);
+}
+
+.projects-page .project-card h2 {
+    color: #17243a;
+}
+
+.projects-page .project-card p {
+    color: #627086;
 }
 
 .projects-page .section-heading h1 {
@@ -39,7 +99,7 @@
 .projects-page .section-heading p {
     max-width: 700px;
     margin-bottom: 54px;
-    color: rgba(255, 255, 255, 0.65);
+    color: #5d6b7e;
     font-size: 16px;
     line-height: 1.7;
 }
@@ -53,9 +113,120 @@
 }
 
 .projects-page .project-image img {
+    object-fit: contain;
+    object-position: center;
+    background: #e9eff6;
     user-select: none;
     -webkit-user-select: none;
     -webkit-user-drag: none;
+}
+
+.project-cart {
+    margin-top: auto;
+    padding: 18px 16px 14px;
+    border: 1px solid #e5ebf2;
+    border-radius: 14px;
+    background: #f8fafd;
+}
+
+.project-cart-actions {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: 9px;
+}
+
+.project-action {
+    display: inline-flex;
+    min-width: 0;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 0 12px;
+    border: 1px solid #dce5ef;
+    border-radius: 10px;
+    color: #34445a;
+    background: #ffffff;
+    cursor: pointer;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: center;
+    transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.project-action:hover {
+    transform: translateY(-1px);
+}
+
+.project-action svg {
+    width: 18px;
+    height: 18px;
+    flex: 0 0 auto;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.7;
+}
+
+.project-action--view:hover {
+    border-color: #a9cce7;
+    color: #126aab;
+    background: #f2f8fd;
+}
+
+.project-action--buy {
+    border-color: #176da8;
+    color: #ffffff;
+    background: #176da8;
+}
+
+.project-action--buy:hover {
+    border-color: #125987;
+    color: #ffffff;
+    background: #125987;
+}
+
+.project-price {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 13px 2px 0 !important;
+    color: #68778b !important;
+    font-size: 12px !important;
+}
+
+.project-price strong {
+    color: #17243a;
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.projects-page .contact-section {
+    background:
+        radial-gradient(circle at center, rgba(42, 139, 211, 0.09), transparent 58%),
+        #ffffff;
+}
+
+.projects-page .contact-box > span {
+    color: #1879bb;
+}
+
+.projects-page .contact-box h2 {
+    color: #17243a;
+}
+
+.projects-page footer {
+    border-top-color: #e5eaf1;
+    background: #eef3f8;
+    color: #6a778a;
+}
+
+.projects-page footer strong,
+.projects-page footer strong a {
+    color: #17243a;
 }
 
 .project-lightbox {
@@ -67,10 +238,10 @@
     margin: auto;
     padding: 52px 24px 20px;
     overflow: hidden;
-    border: 1px solid rgba(115, 193, 255, 0.28);
+    border: 1px solid #dce5ef;
     border-radius: 18px;
-    color: #ffffff;
-    background: rgba(2, 11, 20, 0.98);
+    color: #17243a;
+    background: rgba(255, 255, 255, 0.99);
     text-align: center;
 }
 
@@ -82,15 +253,18 @@
 }
 
 .project-lightbox::backdrop {
-    background: rgba(0, 5, 12, 0.9);
+    background: rgba(20, 35, 54, 0.52);
     backdrop-filter: blur(8px);
 }
 
 .project-lightbox img {
     display: block;
+    width: auto;
+    height: auto;
     max-width: 100%;
     max-height: calc(92vh - 110px);
     object-fit: contain;
+    object-position: center;
     user-select: none;
     -webkit-user-drag: none;
     pointer-events: none;
@@ -98,7 +272,7 @@
 
 .project-lightbox p {
     margin: 14px 0 0;
-    color: rgba(255, 255, 255, 0.72);
+    color: #536277;
     font-size: 14px;
 }
 
@@ -108,15 +282,33 @@
     right: 14px;
     width: 38px;
     height: 38px;
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    border: 1px solid #dce5ef;
     border-radius: 50%;
-    color: #ffffff;
-    background: rgba(255, 255, 255, 0.08);
+    color: #34445a;
+    background: #f4f7fa;
     cursor: pointer;
     font-size: 24px;
     line-height: 1;
 }
 
 .project-lightbox-close:hover {
-    background: rgba(255, 255, 255, 0.18);
+    background: #e8eff6;
+}
+
+@media (max-width: 520px) {
+    .project-cart {
+        padding: 14px 12px 12px;
+    }
+
+    .project-cart-actions {
+        grid-template-columns: 1fr 1.25fr;
+        gap: 7px;
+    }
+
+    .project-action {
+        gap: 6px;
+        padding: 0 8px;
+        font-size: 11px;
+    }
+
 }

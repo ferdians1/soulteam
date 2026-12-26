@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f5f8fc">
+    <meta name="description" content="Detail Financial App dari SOULL Team.">
+    <title>Financial App — SOULL TEAM</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet"
+    >
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a class="skip-link" href="#app-main">Lewati ke konten aplikasi</a>
+
+    <header class="app-header">
+        <nav class="app-nav" aria-label="Navigasi halaman aplikasi">
+            <a class="app-brand" href="../../../index.html#home" aria-label="SOULL Team, kembali ke beranda">
+                <img src="../../../assets/logo.png" alt="">
+                <span>SOULL<span>.</span></span>
+            </a>
+            <a class="app-back-link" href="../../projects/index.html">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="M19 12H5m0 0 7-7m-7 7 7 7"></path>
+                </svg>
+                Semua aplikasi
+            </a>
+        </nav>
+    </header>
+
+    <main id="app-main" class="app-main">
+        <p class="app-breadcrumb"><a href="../../projects/index.html">Projects</a> / Financial App</p>
+
+        <section class="app-hero" aria-labelledby="app-title">
+            <div class="app-copy">
+                <span class="app-category">FINANCE APP</span>
+                <h1 id="app-title">Financial App</h1>
+                <p class="app-description">
+                    Aplikasi pencatatan keuangan dengan laporan analitik interaktif
+                    untuk membantu memahami kondisi finansial.
+                </p>
+                <div class="app-purchase">
+                    <div>
+                        <span class="app-price-label">Harga aplikasi</span>
+                        <strong class="app-price">Harga segera</strong>
+                    </div>
+                    <a class="app-buy-link" href="../../account/index.html?purchase=financial-app">
+                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                            <path d="M3 4h2l2.2 11.1a2 2 0 0 0 2 1.6h8.4a2 2 0 0 0 1.9-1.4L21 9H6"></path>
+                            <circle cx="10" cy="20" r="1"></circle>
+                            <circle cx="18" cy="20" r="1"></circle>
+                        </svg>
+                        Beli aplikasi
+                    </a>
+                </div>
+            </div>
+
+            <div class="app-preview-card">
+                <button
+                    class="app-preview-button"
+                    type="button"
+                    data-open-preview
+                    data-preview-src="assets/app-logo-cropped.jpg"
+                    data-preview-alt="Logo Financial App"
+                    data-preview-title="Financial App — Logo"
+                    aria-label="Perbesar logo Financial App"
+                >
+                    <img src="assets/app-logo-cropped.jpg" alt="Logo Financial App" draggable="false">
+                </button>
+            </div>
+        </section>
+
+        <section class="app-section app-details-section" aria-labelledby="features-title">
+            <div class="app-section-heading">
+                <span>RINCIAN APLIKASI</span>
+                <h2 id="features-title">Pahami kondisi keuangan</h2>
+            </div>
+            <div class="app-product-layout">
+                <div class="app-media-gallery">
+                    <button
+                        class="app-preview-button app-gallery-main"
+                        type="button"
+                        data-open-preview
+                        data-gallery-main
+                        data-preview-src="assets/app-preview-public.png"
+                        data-preview-alt="Tampilan dashboard Financial App"
+                        data-preview-title="Financial App — Tampilan dashboard"
+                        data-preview-counter="1 dari 1"
+                        data-gallery-index="0"
+                        aria-label="Perbesar tampilan Financial App"
+                    >
+                        <img src="assets/app-preview-public.png" alt="Tampilan dashboard Financial App" draggable="false">
+                    </button>
+                    <div class="app-gallery-thumbnails" role="group" aria-label="Galeri gambar Financial App">
+                        <button
+                            class="app-gallery-thumbnail"
+                            type="button"
+                            data-gallery-thumbnail
+                            data-image-src="assets/app-preview-public.png"
+                            data-image-alt="Tampilan dashboard Financial App"
+                            data-image-label="tampilan dashboard Financial App"
+                            data-image-title="Financial App — Tampilan dashboard"
+                            aria-label="Tampilkan dashboard Financial App"
+                            aria-pressed="true"
+                        >
+                            <img src="assets/app-preview-public.png" alt="" draggable="false">
+                        </button>
+                    </div>
+                </div>
+                <aside class="app-product-info" aria-label="Informasi Financial App">
+                    <p class="app-product-summary">
+                        Aplikasi pencatatan keuangan dengan laporan analitik interaktif
+                        untuk membantu memahami kondisi finansial.
+                    </p>
+                    <dl class="app-product-meta">
+                        <div><dt>Harga</dt><dd>Harga segera</dd></div>
+                        <div><dt>Kategori</dt><dd>Keuangan</dd></div>
+                        <div><dt>Fokus</dt><dd>Laporan analitik</dd></div>
+                    </dl>
+                    <h3>Fitur utama</h3>
+                    <ul class="app-product-features">
+                        <li>Mencatat informasi keuangan dalam aplikasi.</li>
+                        <li>Melihat laporan analitik secara interaktif.</li>
+                        <li>Membantu memahami kondisi finansial.</li>
+                    </ul>
+                    <ul class="app-product-tags" aria-label="Kategori aplikasi">
+                        <li>Keuangan</li>
+                        <li>Analitik</li>
+                        <li>Laporan</li>
+                    </ul>
+                </aside>
+            </div>
+        </section>
+
+        <section class="app-section app-reviews" aria-labelledby="comments-title">
+            <div class="app-section-heading">
+                <span>ULASAN</span>
+                <h2 id="comments-title">Komentar pengguna</h2>
+            </div>
+            <div class="app-review-empty">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-3 2v-6a7.5 7.5 0 1 1 17-3.5Z"></path>
+                    <path d="M8 11h8m-8 3h5"></path>
+                </svg>
+                <h3>Belum ada komentar</h3>
+                <p>Komentar untuk Financial App akan ditampilkan di sini setelah tersedia.</p>
+            </div>
+        </section>
+    </main>
+
+    <dialog class="app-preview-dialog" aria-label="Pratinjau Financial App">
+        <div class="app-preview-header">
+            <span data-preview-title>Financial App — Tampilan dashboard</span>
+            <button class="app-preview-close" type="button" data-close-preview aria-label="Tutup pratinjau">&times;</button>
+        </div>
+        <div class="app-preview-stage">
+            <button class="app-preview-nav" type="button" data-preview-previous aria-label="Gambar sebelumnya">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17 2 7 12l10 10"></path></svg>
+            </button>
+            <img src="assets/app-preview-public.png" alt="Tampilan dashboard Financial App" draggable="false">
+            <button class="app-preview-nav" type="button" data-preview-next aria-label="Gambar berikutnya">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m7 2 10 10-10 10"></path></svg>
+            </button>
+        </div>
+        <div class="app-preview-footer">
+            <span data-preview-counter>1 dari 2</span>
+            <button class="app-preview-expand" type="button" data-preview-expand aria-label="Perbesar pratinjau" aria-pressed="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="M8 3H3v5m0-5 7 7M16 3h5v5m0-5-7 7M3 16v5h5m-5 0 7-7m7 7h5v-5m0 5-7-7"></path>
+                </svg>
+            </button>
+        </div>
+    </dialog>
+
+    <footer class="app-footer">
+        <a href="../../../index.html#home">SOULL Team</a> · © 2026
+    </footer>
+
+    <script src="script.js" defer></script>
+</body>
+</html>
