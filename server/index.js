@@ -91,7 +91,14 @@ app.use((req, res, next) => {
     return next();
 });
 
-app.use(express.static(ROOT_DIR, { extensions: ["html"] }));
+app.use(express.static(ROOT_DIR, {
+    extensions: ["html"],
+    setHeaders(res, filePath) {
+        if (/\.(html|css|js)$/i.test(filePath)) {
+            res.setHeader("Cache-Control", "no-cache");
+        }
+    }
+}));
 
 app.use((req, res) => {
     if (req.path.startsWith("/api/")) {
