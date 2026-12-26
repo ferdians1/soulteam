@@ -1,0 +1,868 @@
+/* ==================================================
+   ACCOUNT PAGE — SOULL TEAM THEME
+================================================== */
+
+.account-body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background:
+        radial-gradient(circle at 85% 5%, rgba(23, 186, 255, 0.14), transparent 36%),
+        radial-gradient(circle at 12% 35%, rgba(0, 100, 200, 0.12), transparent 40%),
+        #020b14;
+    color: #ffffff;
+}
+
+.account-main {
+    flex: 1;
+    width: 100%;
+    max-width: 1220px;
+    margin: 0 auto;
+    padding: 112px 6% 72px;
+}
+
+/* Top Navbar additions */
+
+.account-nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.nav-logout-btn {
+    padding: 8px 16px;
+    border-radius: 999px;
+    border: 1px solid rgba(248, 113, 113, 0.35);
+    background: rgba(239, 68, 68, 0.12);
+    color: #fecaca;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.nav-logout-btn:hover {
+    background: rgba(239, 68, 68, 0.24);
+    border-color: rgba(248, 113, 113, 0.65);
+    transform: translateY(-1px);
+}
+
+/* Loading State */
+
+.account-loading {
+    min-height: 360px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    color: rgba(255, 255, 255, 0.62);
+    font-size: 14px;
+}
+
+.loading-spinner {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 3px solid rgba(78, 209, 255, 0.2);
+    border-top-color: #17baff;
+    animation: accountSpin 0.75s linear infinite;
+}
+
+@keyframes accountSpin {
+    to { transform: rotate(360deg); }
+}
+
+.is-hidden {
+    display: none !important;
+}
+
+/* ==================================================
+   PROFILE HERO BANNER
+================================================== */
+
+.account-hero {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 32px;
+    margin-bottom: 28px;
+    border-radius: 22px;
+    background: linear-gradient(145deg, rgba(10, 34, 56, 0.92), rgba(3, 14, 25, 0.96));
+    border: 1px solid rgba(115, 193, 255, 0.2);
+    box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.38),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.account-hero::before {
+    content: "";
+    position: absolute;
+    top: -80px;
+    right: -60px;
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(23, 186, 255, 0.22), transparent 70%);
+    pointer-events: none;
+}
+
+.account-identity {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    min-width: 0;
+}
+
+.avatar-circle {
+    position: relative;
+    width: 82px;
+    height: 82px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    font-weight: 800;
+    color: #020b14;
+    background: #17baff;
+    border: 3px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    overflow: hidden;
+}
+
+.avatar-circle img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.avatar-circle--sm {
+    width: 56px;
+    height: 56px;
+    font-size: 20px;
+    border-width: 2px;
+}
+
+.account-identity-text {
+    min-width: 0;
+}
+
+.account-name-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 5px;
+}
+
+.account-name-row h1 {
+    font-size: clamp(22px, 2.5vw, 30px);
+    font-weight: 800;
+    letter-spacing: -0.6px;
+    word-break: break-word;
+}
+
+.role-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #4ed1ff;
+    background: rgba(23, 186, 255, 0.14);
+    border: 1px solid rgba(78, 209, 255, 0.35);
+}
+
+.account-handle {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.65);
+    word-break: break-all;
+}
+
+.account-bio-preview {
+    margin-top: 8px;
+    max-width: 520px;
+    font-size: 13px;
+    line-height: 1.55;
+    color: rgba(255, 255, 255, 0.55);
+}
+
+.account-stats {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(110px, 1fr));
+    gap: 12px;
+}
+
+.stat-card {
+    padding: 14px 16px;
+    border-radius: 14px;
+    background: rgba(2, 12, 22, 0.62);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.stat-card span {
+    display: block;
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.48);
+    margin-bottom: 5px;
+}
+
+.stat-card strong {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    color: #e6f6ff;
+}
+
+/* ==================================================
+   MAIN 2-COLUMN LAYOUT
+================================================== */
+
+.account-layout {
+    display: grid;
+    grid-template-columns: 250px 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+.account-sidebar {
+    position: sticky;
+    top: 96px;
+    padding: 14px;
+    border-radius: 18px;
+    background: linear-gradient(155deg, rgba(10, 32, 52, 0.85), rgba(3, 14, 25, 0.94));
+    border: 1px solid rgba(115, 193, 255, 0.14);
+    display: grid;
+    gap: 6px;
+}
+
+.tab-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.68);
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.tab-btn svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.tab-btn:hover {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.tab-btn.is-active {
+    color: #ffffff;
+    background: rgba(23, 186, 255, 0.14);
+    border-color: rgba(78, 209, 255, 0.35);
+    box-shadow: inset 0 0 18px rgba(23, 186, 255, 0.08);
+}
+
+.tab-btn.is-active svg {
+    color: #4ed1ff;
+}
+
+.sidebar-divider {
+    height: 1px;
+    background: rgba(255, 255, 255, 0.08);
+    margin: 8px 6px;
+}
+
+.tab-btn--danger {
+    color: #fca5a5;
+}
+
+.tab-btn--danger:hover {
+    color: #fee2e2;
+    background: rgba(239, 68, 68, 0.14);
+    border-color: rgba(248, 113, 113, 0.25);
+}
+
+/* ==================================================
+   CONTENT PANELS
+================================================== */
+
+.account-panel {
+    display: none;
+    padding: 32px;
+    border-radius: 20px;
+    background: linear-gradient(155deg, rgba(10, 32, 52, 0.85), rgba(3, 14, 25, 0.95));
+    border: 1px solid rgba(115, 193, 255, 0.14);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.32);
+    animation: panelFadeIn 0.28s ease-out both;
+}
+
+.account-panel.is-active {
+    display: block;
+}
+
+@keyframes panelFadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.panel-header {
+    margin-bottom: 24px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.panel-header h2 {
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: -0.4px;
+    margin-bottom: 6px;
+}
+
+.panel-header p {
+    font-size: 13.5px;
+    color: rgba(255, 255, 255, 0.56);
+    line-height: 1.55;
+}
+
+/* Avatar Editor Strip */
+
+.avatar-editor {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 18px;
+    padding: 18px;
+    border-radius: 14px;
+    background: rgba(2, 12, 22, 0.58);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    margin-bottom: 22px;
+}
+
+.avatar-editor-controls {
+    flex: 1;
+    min-width: 220px;
+}
+
+.avatar-editor-controls strong {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.color-swatches {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.swatch-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.25);
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.swatch-btn:hover {
+    transform: scale(1.1);
+}
+
+.swatch-btn.is-selected {
+    border-color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.25);
+    transform: scale(1.08);
+}
+
+/* Forms */
+
+.account-form {
+    display: grid;
+    gap: 18px;
+}
+
+.form-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.field {
+    display: grid;
+    gap: 7px;
+}
+
+.field label {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.84);
+}
+
+.field input,
+.field textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(2, 12, 22, 0.72);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 14px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.field input {
+    height: 46px;
+}
+
+.field textarea {
+    min-height: 104px;
+    resize: vertical;
+    line-height: 1.55;
+}
+
+.field input:focus,
+.field textarea:focus {
+    outline: none;
+    border-color: #17baff;
+    background: rgba(4, 20, 36, 0.9);
+    box-shadow: 0 0 0 3px rgba(23, 186, 255, 0.16);
+}
+
+.field input:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.field-hint {
+    font-size: 11.5px;
+    color: rgba(255, 255, 255, 0.44);
+}
+
+.field-error-text {
+    display: none;
+    font-size: 12px;
+    color: #fca5a5;
+}
+
+.field.has-error input,
+.field.has-error textarea {
+    border-color: rgba(248, 113, 113, 0.75);
+}
+
+.field.has-error .field-error-text {
+    display: block;
+}
+
+.form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 6px;
+}
+
+.action-btn {
+    cursor: pointer;
+    font-family: inherit;
+    min-width: 168px;
+    height: 46px;
+    gap: 8px;
+}
+
+.action-btn:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.btn-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 42px;
+    padding: 0 18px;
+    border-radius: 9px;
+    border: 1px solid rgba(115, 193, 255, 0.3);
+    background: rgba(8, 34, 58, 0.6);
+    color: #dff4ff;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+}
+
+.btn-outline:hover {
+    border-color: #4ed1ff;
+    background: rgba(16, 62, 102, 0.75);
+    transform: translateY(-1px);
+}
+
+.btn-outline--danger {
+    border-color: rgba(248, 113, 113, 0.38);
+    background: rgba(239, 68, 68, 0.12);
+    color: #fecaca;
+}
+
+.btn-outline--danger:hover {
+    border-color: rgba(248, 113, 113, 0.72);
+    background: rgba(239, 68, 68, 0.22);
+}
+
+/* Strength Meter inside Security Tab */
+
+.strength-meter {
+    display: grid;
+    gap: 6px;
+}
+
+.strength-bars {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+}
+
+.strength-bar {
+    height: 4px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+    transition: background 0.25s ease;
+}
+
+.strength-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11.5px;
+    color: rgba(255, 255, 255, 0.48);
+}
+
+.strength-meter[data-level="1"] .strength-bar:nth-child(-n+1) { background: #ef4444; }
+.strength-meter[data-level="1"] .strength-label { color: #fca5a5; }
+.strength-meter[data-level="2"] .strength-bar:nth-child(-n+2) { background: #f59e0b; }
+.strength-meter[data-level="2"] .strength-label { color: #fcd34d; }
+.strength-meter[data-level="3"] .strength-bar:nth-child(-n+3) { background: #38bdf8; }
+.strength-meter[data-level="3"] .strength-label { color: #7dd3fc; }
+.strength-meter[data-level="4"] .strength-bar:nth-child(-n+4) { background: #10b981; }
+.strength-meter[data-level="4"] .strength-label { color: #6ee7b7; }
+
+/* Danger / Quick Security Box */
+
+.security-callout {
+    margin-top: 28px;
+    padding: 20px;
+    border-radius: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    background: rgba(239, 68, 68, 0.08);
+    border: 1px solid rgba(248, 113, 113, 0.25);
+}
+
+.security-callout h3 {
+    font-size: 15px;
+    margin-bottom: 4px;
+    color: #fecaca;
+}
+
+.security-callout p {
+    font-size: 12.5px;
+    color: rgba(255, 255, 255, 0.6);
+    max-width: 440px;
+    line-height: 1.5;
+}
+
+/* ==================================================
+   SESSIONS & ACTIVITY
+================================================== */
+
+.section-subheader {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.section-subheader h3 {
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.session-list {
+    display: grid;
+    gap: 12px;
+    margin-bottom: 32px;
+}
+
+.session-card {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 16px 18px;
+    border-radius: 14px;
+    background: rgba(2, 12, 22, 0.65);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.session-card.is-current {
+    border-color: rgba(78, 209, 255, 0.4);
+    background: rgba(8, 36, 62, 0.45);
+}
+
+.session-info {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    min-width: 0;
+}
+
+.session-icon {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(23, 186, 255, 0.14);
+    color: #4ed1ff;
+    border: 1px solid rgba(78, 209, 255, 0.25);
+}
+
+.session-icon svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.session-title-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+}
+
+.session-title-row strong {
+    font-size: 14px;
+}
+
+.current-badge {
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: #6ee7b7;
+    background: rgba(16, 185, 129, 0.16);
+    border: 1px solid rgba(52, 211, 153, 0.35);
+}
+
+.session-meta {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.54);
+    line-height: 1.5;
+}
+
+/* Activity Timeline */
+
+.activity-list {
+    display: grid;
+    gap: 10px;
+}
+
+.activity-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 13px 16px;
+    border-radius: 12px;
+    background: rgba(2, 12, 22, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.activity-dot {
+    width: 9px;
+    height: 9px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    margin-top: 6px;
+    background: #17baff;
+    box-shadow: 0 0 10px rgba(23, 186, 255, 0.65);
+}
+
+.activity-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.activity-body p {
+    font-size: 13.5px;
+    color: rgba(255, 255, 255, 0.88);
+    margin-bottom: 3px;
+}
+
+.activity-meta {
+    font-size: 11.5px;
+    color: rgba(255, 255, 255, 0.45);
+}
+
+.empty-state {
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.5);
+    background: rgba(2, 12, 22, 0.45);
+    border: 1px dashed rgba(255, 255, 255, 0.12);
+}
+
+/* ==================================================
+   TOAST NOTIFICATIONS
+================================================== */
+
+.toast-container {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 2000;
+    display: grid;
+    gap: 10px;
+    max-width: 360px;
+}
+
+.toast {
+    padding: 13px 16px;
+    border-radius: 12px;
+    font-size: 13px;
+    line-height: 1.45;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: rgba(6, 24, 42, 0.96);
+    color: #ffffff;
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(12px);
+    animation: toastIn 0.25s ease-out both;
+}
+
+.toast--success {
+    border-color: rgba(52, 211, 153, 0.45);
+    color: #d1fae5;
+}
+
+.toast--error {
+    border-color: rgba(248, 113, 113, 0.5);
+    color: #fee2e2;
+}
+
+@keyframes toastIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==================================================
+   RESPONSIVE
+================================================== */
+
+@media (max-width: 960px) {
+    .account-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .account-sidebar {
+        position: static;
+        display: flex;
+        overflow-x: auto;
+        gap: 8px;
+        padding: 10px;
+    }
+
+    .sidebar-divider {
+        display: none;
+    }
+
+    .tab-btn {
+        width: auto;
+        white-space: nowrap;
+        flex-shrink: 0;
+    }
+
+    .account-stats {
+        width: 100%;
+    }
+}
+
+@media (max-width: 680px) {
+    .account-main {
+        padding: 96px 5% 56px;
+    }
+
+    .account-hero,
+    .account-panel {
+        padding: 22px 18px;
+        border-radius: 16px;
+    }
+
+    .account-identity {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+    }
+
+    .account-stats {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .form-grid-2 {
+        grid-template-columns: 1fr;
+    }
+
+    .toast-container {
+        left: 16px;
+        right: 16px;
+        bottom: 16px;
+        max-width: none;
+    }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "soulteam-portfolio",
+  "version": "1.0.0",
+  "description": "SOULL TEAM portfolio with authentication, account management, PostgreSQL backend, and Docker setup.",
+  "type": "commonjs",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "pg": "^8.13.3"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Akun Saya — SOULL TEAM</title>
+    <meta name="description" content="Kelola profil, kata sandi, keamanan, dan sesi aktif akun SOULL TEAM Anda.">
+    <meta name="theme-color" content="#020b14">
+
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/pages/account/account.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body class="account-body">
+    <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
+
+    <header class="navbar">
+        <a href="/" class="logo">
+            <img src="/assets/logo.png" alt="SOULL Logo">
+            SOULL<span>.</span>
+        </a>
+
+        <nav class="desktop-nav" aria-label="Navigasi utama">
+            <a href="/">Home</a>
+            <a href="/#about">About</a>
+            <a href="/projects">Projects</a>
+            <a href="/account" class="active" aria-current="page">Akun Saya</a>
+            <button type="button" class="nav-logout-btn" data-logout-btn>Keluar</button>
+        </nav>
+
+        <button
+            class="menu-button"
+            id="menuButton"
+            aria-label="Buka menu"
+            aria-controls="mobileNav"
+            aria-expanded="false"
+        >
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </header>
+
+    <nav class="mobile-nav" id="mobileNav" aria-label="Navigasi seluler">
+        <a href="/">Home</a>
+        <a href="/#about">About</a>
+        <a href="/projects">Projects</a>
+        <a href="/account" class="active" aria-current="page">Akun Saya</a>
+        <button type="button" class="nav-logout-btn" data-logout-btn style="margin-top: 12px; align-self: flex-start;">Keluar</button>
+    </nav>
+
+    <main id="main-content" class="account-main">
+        <div id="accountLoading" class="account-loading">
+            <div class="loading-spinner" aria-hidden="true"></div>
+            <p>Memuat informasi akun Anda...</p>
+        </div>
+
+        <div id="accountContent" class="is-hidden">
+            <!-- HERO BANNER -->
+            <section class="account-hero" aria-label="Ringkasan akun">
+                <div class="account-identity">
+                    <div class="avatar-circle" id="heroAvatar" aria-hidden="true">S</div>
+                    <div class="account-identity-text">
+                        <div class="account-name-row">
+                            <h1 id="heroFullName">Pengguna SOULL</h1>
+                            <span class="role-badge" id="heroRole">MEMBER</span>
+                        </div>
+                        <p class="account-handle">
+                            <span id="heroUsername">@username</span> • <span id="heroEmail">email@domain.com</span>
+                        </p>
+                        <p class="account-bio-preview is-hidden" id="heroBio"></p>
+                    </div>
+                </div>
+
+                <div class="account-stats">
+                    <div class="stat-card">
+                        <span>Bergabung</span>
+                        <strong id="statJoined">-</strong>
+                    </div>
+                    <div class="stat-card">
+                        <span>Login Terakhir</span>
+                        <strong id="statLastLogin">-</strong>
+                    </div>
+                    <div class="stat-card">
+                        <span>Sesi Aktif</span>
+                        <strong id="statSessions">0 perangkat</strong>
+                    </div>
+                </div>
+            </section>
+
+            <!-- MAIN LAYOUT -->
+            <div class="account-layout">
+                <aside class="account-sidebar" role="tablist" aria-label="Menu pengaturan akun">
+                    <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-tab-target="profile">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="12" cy="8" r="4"></circle>
+                            <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"></path>
+                        </svg>
+                        Profil Saya
+                    </button>
+
+                    <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab-target="security">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                        </svg>
+                        Keamanan
+                    </button>
+
+                    <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab-target="sessions">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+                            <path d="M8 21h8m-4-4v4"></path>
+                        </svg>
+                        Sesi &amp; Aktivitas
+                    </button>
+
+                    <div class="sidebar-divider" aria-hidden="true"></div>
+
+                    <button type="button" class="tab-btn tab-btn--danger" data-logout-btn>
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                            <polyline points="16 17 21 12 16 7"></polyline>
+                            <line x1="21" y1="12" x2="9" y2="12"></line>
+                        </svg>
+                        Keluar Akun
+                    </button>
+                </aside>
+
+                <div class="account-panels">
+                    <!-- TAB: PROFIL -->
+                    <section class="account-panel is-active" data-tab-panel="profile" role="tabpanel">
+                        <div class="panel-header">
+                            <h2>Profil Saya</h2>
+                            <p>Perbarui informasi pribadi dan tampilan identitas akun Anda.</p>
+                        </div>
+
+                        <div class="avatar-editor">
+                            <div class="avatar-circle avatar-circle--sm" id="previewAvatar" aria-hidden="true">S</div>
+                            <div class="avatar-editor-controls">
+                                <strong>Warna Avatar Inisial</strong>
+                                <div class="color-swatches" id="colorSwatches">
+                                    <button type="button" class="swatch-btn" data-color="#17baff" style="background:#17baff" aria-label="Biru Cyan"></button>
+                                    <button type="button" class="swatch-btn" data-color="#39bfff" style="background:#39bfff" aria-label="Biru Langit"></button>
+                                    <button type="button" class="swatch-btn" data-color="#0ea5e9" style="background:#0ea5e9" aria-label="Biru Laut"></button>
+                                    <button type="button" class="swatch-btn" data-color="#6366f1" style="background:#6366f1" aria-label="Indigo"></button>
+                                    <button type="button" class="swatch-btn" data-color="#14b8a6" style="background:#14b8a6" aria-label="Teal"></button>
+                                    <button type="button" class="swatch-btn" data-color="#f59e0b" style="background:#f59e0b" aria-label="Amber"></button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <form id="profileForm" class="account-form" novalidate>
+                            <input type="hidden" id="avatar_color" name="avatar_color" value="#17baff">
+
+                            <div class="form-grid-2">
+                                <div class="field" data-field="full_name">
+                                    <label for="full_name">Nama Lengkap</label>
+                                    <input type="text" id="full_name" name="full_name" maxlength="120" required>
+                                    <span class="field-error-text" data-error="full_name"></span>
+                                </div>
+
+                                <div class="field" data-field="username">
+                                    <label for="username">Username</label>
+                                    <input type="text" id="username" name="username" maxlength="30" required>
+                                    <span class="field-error-text" data-error="username"></span>
+                                </div>
+                            </div>
+
+                            <div class="form-grid-2">
+                                <div class="field">
+                                    <label for="email">Alamat Email</label>
+                                    <input type="email" id="email" disabled>
+                                    <span class="field-hint">Email digunakan sebagai identitas utama akun.</span>
+                                </div>
+
+                                <div class="field" data-field="phone">
+                                    <label for="phone">Nomor Telepon</label>
+                                    <input type="text" id="phone" name="phone" placeholder="+62 812..." maxlength="40">
+                                    <span class="field-error-text" data-error="phone"></span>
+                                </div>
+                            </div>
+
+                            <div class="form-grid-2">
+                                <div class="field" data-field="organization">
+                                    <label for="organization">Organisasi / Tim</label>
+                                    <input type="text" id="organization" name="organization" placeholder="Contoh: SOULL Team" maxlength="120">
+                                    <span class="field-error-text" data-error="organization"></span>
+                                </div>
+
+                                <div class="field" data-field="website">
+                                    <label for="website">Website / Portfolio</label>
+                                    <input type="url" id="website" name="website" placeholder="https://example.com" maxlength="255">
+                                    <span class="field-error-text" data-error="website"></span>
+                                </div>
+                            </div>
+
+                            <div class="field" data-field="avatar_url">
+                                <label for="avatar_url">URL Foto Profil (opsional)</label>
+                                <input type="url" id="avatar_url" name="avatar_url" placeholder="https://.../foto.jpg">
+                                <span class="field-hint">Kosongkan untuk menggunakan avatar inisial berwarna.</span>
+                                <span class="field-error-text" data-error="avatar_url"></span>
+                            </div>
+
+                            <div class="field" data-field="bio">
+                                <label for="bio">Bio Singkat</label>
+                                <textarea id="bio" name="bio" maxlength="500" placeholder="Ceritakan sedikit tentang peran atau keahlian Anda..."></textarea>
+                                <span class="field-error-text" data-error="bio"></span>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="submit" class="btn action-btn" id="saveProfileBtn">
+                                    Simpan Perubahan
+                                </button>
+                            </div>
+                        </form>
+                    </section>
+
+                    <!-- TAB: KEAMANAN -->
+                    <section class="account-panel" data-tab-panel="security" role="tabpanel">
+                        <div class="panel-header">
+                            <h2>Keamanan Akun</h2>
+                            <p>Perbarui kata sandi Anda secara berkala. Mengubah kata sandi akan mengeluarkan sesi perangkat lain secara otomatis.</p>
+                        </div>
+
+                        <form id="passwordForm" class="account-form" novalidate>
+                            <div class="field" data-field="current_password">
+                                <label for="current_password">Kata Sandi Saat Ini</label>
+                                <input type="password" id="current_password" name="current_password" autocomplete="current-password" required>
+                                <span class="field-error-text" data-error="current_password"></span>
+                            </div>
+
+                            <div class="form-grid-2">
+                                <div class="field" data-field="new_password">
+                                    <label for="new_password">Kata Sandi Baru</label>
+                                    <input type="password" id="new_password" name="new_password" placeholder="Minimal 8 karakter" autocomplete="new-password" required>
+                                    <div class="strength-meter" id="securityStrengthMeter" data-level="0">
+                                        <div class="strength-bars" aria-hidden="true">
+                                            <span class="strength-bar"></span>
+                                            <span class="strength-bar"></span>
+                                            <span class="strength-bar"></span>
+                                            <span class="strength-bar"></span>
+                                        </div>
+                                        <div class="strength-meta">
+                                            <span>Kekuatan kata sandi</span>
+                                            <span class="strength-label" id="securityStrengthLabel"></span>
+                                        </div>
+                                    </div>
+                                    <span class="field-error-text" data-error="new_password"></span>
+                                </div>
+
+                                <div class="field" data-field="confirm_password">
+                                    <label for="confirm_password">Konfirmasi Kata Sandi Baru</label>
+                                    <input type="password" id="confirm_password" name="confirm_password" placeholder="Ulangi kata sandi baru" autocomplete="new-password" required>
+                                    <span class="field-error-text" data-error="confirm_password"></span>
+                                </div>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="submit" class="btn action-btn" id="savePasswordBtn">
+                                    Ubah Kata Sandi
+                                </button>
+                            </div>
+                        </form>
+
+                        <div class="security-callout">
+                            <div>
+                                <h3>Cabut Semua Sesi Perangkat Lain</h3>
+                                <p>Jika Anda merasa pernah login di perangkat publik atau mencurigai aktivitas tidak biasa, tutup seluruh sesi selain perangkat ini.</p>
+                            </div>
+                            <button type="button" class="btn-outline btn-outline--danger" id="revokeAllBtn">
+                                Tutup Sesi Lainnya
+                            </button>
+                        </div>
+                    </section>
+
+                    <!-- TAB: SESI & AKTIVITAS -->
+                    <section class="account-panel" data-tab-panel="sessions" role="tabpanel">
+                        <div class="panel-header">
+                            <h2>Sesi &amp; Aktivitas</h2>
+                            <p>Pantau perangkat yang sedang masuk ke akun Anda dan riwayat aktivitas terbaru.</p>
+                        </div>
+
+                        <div class="section-subheader">
+                            <h3>Perangkat Aktif</h3>
+                            <button type="button" class="btn-outline btn-outline--danger" id="revokeAllBtnTop">
+                                Keluarkan Semua Sesi Lain
+                            </button>
+                        </div>
+
+                        <div class="session-list" id="sessionList"></div>
+
+                        <div class="section-subheader">
+                            <h3>Riwayat Aktivitas Terbaru</h3>
+                        </div>
+
+                        <div class="activity-list" id="activityList"></div>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <strong><a href="/">SOULLTeam<span>.</span></a></strong>
+        <p>© 2026 Soull Team</p>
+    </footer>
+
+    <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+    <script src="/pages/account/account.js"></script>
+</body>
+</html>

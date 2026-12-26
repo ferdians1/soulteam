@@ -262,6 +262,140 @@ main section[id] {
 
 
 /* ==================================================
+   AUTH NAVIGATION
+================================================== */
+
+.nav-auth {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-left: 8px;
+}
+
+.desktop-nav .nav-auth a::after {
+    display: none;
+}
+
+.nav-auth-login {
+    padding: 7px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: rgba(255, 255, 255, 0.85) !important;
+    font-size: 12px;
+    font-weight: 600;
+    transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+}
+
+.nav-auth-login:hover {
+    border-color: #4ed1ff;
+    color: #ffffff !important;
+    background: rgba(23, 186, 255, 0.12);
+}
+
+.nav-auth-register {
+    padding: 7px 15px;
+    border-radius: 999px;
+    border: 1px solid rgba(78, 209, 255, 0.55);
+    background: linear-gradient(135deg, #17baff, #0082d9);
+    color: #020b14 !important;
+    font-size: 12px;
+    font-weight: 700;
+    box-shadow: 0 4px 14px rgba(23, 186, 255, 0.25);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.nav-auth-register:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.08);
+    box-shadow: 0 6px 18px rgba(23, 186, 255, 0.38);
+}
+
+.nav-user-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 12px 4px 5px;
+    border-radius: 999px;
+    border: 1px solid rgba(78, 209, 255, 0.35);
+    background: rgba(8, 34, 58, 0.72);
+    color: #ffffff !important;
+    font-size: 12px;
+    font-weight: 600;
+    transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.nav-user-pill:hover {
+    border-color: #4ed1ff;
+    background: rgba(14, 52, 86, 0.85);
+}
+
+.nav-user-avatar {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #020b14;
+    font-size: 11px;
+    font-weight: 800;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.nav-user-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.nav-user-name {
+    max-width: 110px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.nav-auth-logout {
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(248, 113, 113, 0.35);
+    background: rgba(239, 68, 68, 0.12);
+    color: #fecaca;
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.nav-auth-logout:hover {
+    background: rgba(239, 68, 68, 0.24);
+    border-color: rgba(248, 113, 113, 0.65);
+}
+
+.mobile-nav .nav-auth {
+    margin: 16px 0 4px;
+    flex-wrap: wrap;
+}
+
+.mobile-nav .nav-auth a {
+    padding: 9px 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.mobile-nav .nav-auth .nav-auth-register {
+    border-color: rgba(78, 209, 255, 0.55);
+}
+
+.mobile-nav .nav-auth .nav-user-pill {
+    padding: 5px 12px 5px 6px;
+    border-color: rgba(78, 209, 255, 0.35);
+}
+
+
+/* ==================================================
    HERO
 ================================================== */
 

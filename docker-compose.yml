@@ -1,0 +1,24 @@
+services:
+  soulteam:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: soulteam
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      POSTGRES_HOST: ${POSTGRES_HOST:-postgres}
+      POSTGRES_PORT: ${POSTGRES_PORT:-5432}
+      POSTGRES_DB: ${POSTGRES_DB:-soulteam}
+      POSTGRES_USER: ${POSTGRES_USER:-fadb}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-wokeh123}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+    ports:
+      - "${SOULTEAM_PORT:-3080}:3000"
+    networks:
+      - homelab
+
+networks:
+  homelab:
+    external: true
