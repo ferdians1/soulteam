@@ -261,6 +261,16 @@ button:focus-visible {
     background: #125987;
 }
 
+.app-buy-link:disabled,
+.app-buy-link:disabled:hover {
+    border-color: #176da8;
+    background: #176da8;
+    box-shadow: none;
+    cursor: not-allowed;
+    opacity: 0.62;
+    transform: none;
+}
+
 .app-buy-link svg {
     width: 19px;
     height: 19px;

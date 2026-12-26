@@ -188,6 +188,16 @@
     background: #125987;
 }
 
+.project-action--buy:disabled,
+.project-action--buy:disabled:hover {
+    border-color: #176da8;
+    background: #176da8;
+    box-shadow: none;
+    cursor: not-allowed;
+    opacity: 0.62;
+    transform: none;
+}
+
 .project-price {
     display: flex;
     align-items: baseline;
