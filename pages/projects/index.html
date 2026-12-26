@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Semua Project — SOULL TEAM</title>
+    <meta name="description" content="Jelajahi project SOULL Team: aplikasi stok UMKM, POS Kasir, dan Financial App.">
+    <meta name="theme-color" content="#020b14">
+
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="projects.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet"
+    >
+</head>
+<body class="projects-page">
+    <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
+
+    <header class="navbar">
+        <div class="project-page-brand">
+            <a
+                class="back-link"
+                href="../../index.html#projects"
+                aria-label="Kembali ke halaman portfolio"
+                title="Kembali ke halaman portfolio"
+            >
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="M19 12H5m0 0 7-7m-7 7 7 7"></path>
+                </svg>
+            </a>
+            <a href="../../index.html#home" class="logo">
+                <img src="../../assets/logo.png" alt="SOULL Logo">
+                SOULL<span>.</span>
+            </a>
+        </div>
+
+        <nav class="desktop-nav" aria-label="Navigasi utama">
+            <a href="#all-projects" class="active" aria-current="location">Projects</a>
+        </nav>
+
+        <button
+            class="menu-button"
+            id="menuButton"
+            aria-label="Buka menu"
+            aria-controls="mobileNav"
+            aria-expanded="false"
+        >
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </header>
+
+    <nav class="mobile-nav" id="mobileNav" aria-label="Navigasi seluler">
+        <a href="#all-projects" class="active" aria-current="location">Projects</a>
+    </nav>
+
+    <main id="main-content">
+        <section id="all-projects" class="section projects-section">
+            <div class="section-heading">
+                <span>OUR WORK</span>
+                <h1>Semua Project</h1>
+                <p>
+                    Kumpulan project SOULL Team yang membantu bisnis mengelola stok,
+                    transaksi, dan keuangan dengan lebih mudah.
+                </p>
+            </div>
+
+            <div class="project-grid">
+                <article class="project-card">
+                    <button
+                        class="project-image"
+                        type="button"
+                        data-project-image
+                        aria-label="Lihat gambar penuh Stock UMKM"
+                    >
+                        <img src="../../assets/project_umkm.png" alt="Dashboard aplikasi Stock UMKM" loading="lazy" decoding="async" draggable="false">
+                    </button>
+                    <div class="project-content">
+                        <div class="project-header">
+                            <small>UMKM APP</small>
+                            <div class="project-number">01</div>
+                        </div>
+                        <h2>Stock UMKM</h2>
+                        <p>
+                            Sistem pengelolaan stok barang untuk bisnis UMKM dengan
+                            dashboard lengkap agar pemantauan persediaan lebih praktis.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="project-card">
+                    <button
+                        class="project-image"
+                        type="button"
+                        data-project-image
+                        aria-label="Lihat gambar penuh POS Kasir"
+                    >
+                        <img src="../../assets/project_kasir_pos.png" alt="Antarmuka aplikasi POS Kasir" loading="lazy" decoding="async" draggable="false">
+                    </button>
+                    <div class="project-content">
+                        <div class="project-header">
+                            <small>POINT OF SALE</small>
+                            <div class="project-number">02</div>
+                        </div>
+                        <h2>POS Kasir</h2>
+                        <p>
+                            Aplikasi kasir untuk membantu manajemen penjualan dan
+                            pencatatan transaksi harian.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="project-card">
+                    <button
+                        class="project-image"
+                        type="button"
+                        data-project-image
+                        aria-label="Lihat gambar penuh Financial App"
+                    >
+                        <img src="../../assets/project_financial.png" alt="Dashboard aplikasi Financial App" loading="lazy" decoding="async" draggable="false">
+                    </button>
+                    <div class="project-content">
+                        <div class="project-header">
+                            <small>FINANCE APP</small>
+                            <div class="project-number">03</div>
+                        </div>
+                        <h2>Financial App</h2>
+                        <p>
+                            Aplikasi pencatatan keuangan dengan laporan analitik
+                            interaktif untuk membantu memahami kondisi finansial.
+                        </p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="section contact-section">
+            <div class="contact-box">
+                <span>LET'S WORK TOGETHER</span>
+                <h2>Punya ide project?</h2>
+                <a class="btn contact-button" href="mailto:soullteams@gmail.com">Hubungi Kami</a>
+            </div>
+        </section>
+    </main>
+
+    <dialog class="project-lightbox" id="projectLightbox" aria-label="Tampilan gambar project">
+        <button
+            class="project-lightbox-close"
+            type="button"
+            data-lightbox-close
+            aria-label="Tutup gambar"
+        >
+            &times;
+        </button>
+        <img data-lightbox-image alt="" draggable="false">
+        <p data-lightbox-caption></p>
+    </dialog>
+
+    <footer>
+        <strong><a href="../../index.html#home">SOULLTeam<span>.</span></a></strong>
+        <p>© 2026 Soull Team</p>
+    </footer>
+
+    <script src="../../js/script.js"></script>
+    <script src="projects.js"></script>
+</body>
+</html>

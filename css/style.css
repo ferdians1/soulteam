@@ -10,6 +10,7 @@
 
 html {
     scroll-behavior: smooth;
+    scroll-padding-top: 84px;
 }
 
 body {
@@ -26,6 +27,38 @@ body {
 a {
     color: inherit;
     text-decoration: none;
+}
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid #4ed1ff;
+    outline-offset: 4px;
+}
+
+.skip-link {
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    z-index: 1100;
+    padding: 12px 16px;
+    transform: translateY(-160%);
+    border-radius: 8px;
+    background: #ffffff;
+    color: #020b14;
+    font-weight: 700;
+}
+
+.skip-link:focus {
+    transform: translateY(0);
+}
+
+main section[id] {
+    scroll-margin-top: 76px;
 }
 
 
@@ -63,11 +96,21 @@ a {
 }
 
 .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
     font-size: 21px;
 
     font-weight: 900;
 
     letter-spacing: 1px;
+}
+
+.logo img {
+    width: auto;
+    height: 28px;
+    object-fit: contain;
 }
 
 .logo span {
@@ -145,12 +188,28 @@ a {
     margin: 5px auto;
 
     background: white;
+
+    transition:
+        transform 0.25s ease,
+        opacity 0.25s ease;
+}
+
+.menu-button.is-open span:first-child {
+    transform: translateY(7px) rotate(45deg);
+}
+
+.menu-button.is-open span:nth-child(2) {
+    opacity: 0;
+}
+
+.menu-button.is-open span:last-child {
+    transform: translateY(-7px) rotate(-45deg);
 }
 
 .mobile-nav {
     position: fixed;
 
-    top: 76px;
+    top: 68px;
     left: 0;
 
     width: 100%;
@@ -169,6 +228,23 @@ a {
     z-index: 999;
 }
 
+.mobile-nav.is-open {
+    display: flex;
+    animation: menuReveal 0.22s ease-out both;
+}
+
+@keyframes menuReveal {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
 .mobile-nav a {
     padding: 16px 0;
 
@@ -177,6 +253,11 @@ a {
 
     border-bottom:
         1px solid rgba(255, 255, 255, 0.06);
+}
+
+.mobile-nav a.active {
+    color: #ffffff;
+    border-bottom-color: #17baff;
 }
 
 
@@ -209,7 +290,7 @@ a {
     inset: 0;
 
     background-image:
-        url("assets/gedung.png");
+        url("../assets/gedung.png");
 
     background-size: cover;
 
@@ -312,6 +393,23 @@ a {
 
 .hero-content {
     max-width: 680px;
+    animation: heroEnter 0.75s 0.1s ease-out both;
+}
+
+.hero-visual {
+    animation: heroEnter 0.85s 0.25s ease-out both;
+}
+
+@keyframes heroEnter {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 .hero-label {
@@ -625,6 +723,9 @@ a {
 
     border-radius: 50%;
 
+    overflow: hidden;
+    padding: 2px;
+
     display: flex;
 
     align-items: center;
@@ -646,6 +747,14 @@ a {
 
     box-shadow:
         inset 0 0 18px rgba(255,255,255,0.025);
+}
+
+.profile-avatar img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
 }
 
 .profile-card h3 {
@@ -752,6 +861,7 @@ a {
     margin-bottom: 14px;
 }
 
+.section-heading h1,
 .section-heading h2 {
     font-size:
         clamp(40px, 6vw, 75px);
@@ -800,6 +910,27 @@ a {
     line-height: 1.8;
 
     margin-bottom: 20px;
+}
+
+.typewriter-text {
+    white-space: normal;
+}
+
+[data-typewriter].is-typing .typewriter-text::after {
+    content: "";
+    display: inline-block;
+    width: 2px;
+    height: 1em;
+    margin-left: 2px;
+    vertical-align: -0.15em;
+    background: #4ed1ff;
+    animation: typewriterCaret 0.9s steps(2, start) infinite;
+}
+
+@keyframes typewriterCaret {
+    to {
+        visibility: hidden;
+    }
 }
 
 
@@ -902,6 +1033,8 @@ a {
 
 .skill-card {
     position: relative;
+    isolation: isolate;
+    overflow: hidden;
 
     min-height: 260px;
 
@@ -945,6 +1078,193 @@ a {
         background 0.35s ease;
 }
 
+.skill-card::before {
+    --float-start-x: 0px;
+    --float-start-y: -5px;
+    --float-end-x: 0px;
+    --float-end-y: 5px;
+    --float-start-scale: 1.02;
+    --float-end-scale: 1.06;
+
+    content: "";
+    position: absolute;
+    inset: -8px 0;
+    z-index: 0;
+
+    background-image:
+        linear-gradient(
+            90deg,
+            rgba(3, 16, 29, 0.98) 0%,
+            rgba(3, 16, 29, 0.94) 42%,
+            rgba(3, 16, 29, 0.8) 68%,
+            rgba(3, 16, 29, 0.12) 100%
+        ),
+        var(--skill-background);
+    background-repeat: no-repeat;
+    background-position:
+        center,
+        calc(100% + var(--cursor-offset-x, 0px))
+        calc(50% + var(--cursor-offset-y, 0px));
+    background-size: 100% 100%, auto 112%;
+    opacity: 1;
+    pointer-events: none;
+    animation:
+        skillBackgroundFloat
+        var(--float-duration, 8s)
+        ease-in-out
+        var(--float-delay, 0s)
+        infinite;
+    transition:
+        opacity 0.35s ease,
+        background-position 0.2s ease-out;
+}
+
+@keyframes skillBackgroundFloat {
+    0%,
+    100% {
+        transform:
+            translate3d(var(--float-start-x), var(--float-start-y), 0)
+            scale(var(--float-start-scale));
+    }
+
+    50% {
+        transform:
+            translate3d(var(--float-end-x), var(--float-end-y), 0)
+            scale(var(--float-end-scale));
+    }
+}
+
+.skill-card:nth-child(1)::before {
+    --float-duration: 7.4s;
+    --float-delay: -1.2s;
+    --float-start-x: -3px;
+    --float-end-x: 4px;
+    --float-start-y: -7px;
+    --float-end-y: 3px;
+    --float-end-scale: 1.05;
+}
+
+.skill-card:nth-child(2)::before {
+    --float-duration: 9.1s;
+    --float-delay: -4.3s;
+    --float-start-x: 4px;
+    --float-end-x: -2px;
+    --float-start-y: -3px;
+    --float-end-y: 7px;
+    --float-end-scale: 1.07;
+}
+
+.skill-card:nth-child(3)::before {
+    --float-duration: 8.2s;
+    --float-delay: -2.6s;
+    --float-start-x: -2px;
+    --float-end-x: 3px;
+    --float-start-y: -6px;
+    --float-end-y: 2px;
+    --float-end-scale: 1.04;
+}
+
+.skill-card:nth-child(4)::before {
+    --float-duration: 10.3s;
+    --float-delay: -6.1s;
+    --float-start-x: 3px;
+    --float-end-x: -4px;
+    --float-start-y: -2px;
+    --float-end-y: 6px;
+    --float-end-scale: 1.06;
+}
+
+.skill-card:nth-child(5)::before {
+    --float-duration: 7.9s;
+    --float-delay: -3.4s;
+    --float-start-x: -4px;
+    --float-end-x: 2px;
+    --float-start-y: -5px;
+    --float-end-y: 4px;
+    --float-end-scale: 1.08;
+}
+
+.skill-card:nth-child(6)::before {
+    --float-duration: 9.7s;
+    --float-delay: -0.8s;
+    --float-start-x: 2px;
+    --float-end-x: -3px;
+    --float-start-y: -7px;
+    --float-end-y: 2px;
+    --float-end-scale: 1.05;
+}
+
+.skill-card:nth-child(7)::before {
+    --float-duration: 8.6s;
+    --float-delay: -5.2s;
+    --float-start-x: -3px;
+    --float-end-x: 4px;
+    --float-start-y: -3px;
+    --float-end-y: 6px;
+    --float-end-scale: 1.07;
+}
+
+.skill-card:nth-child(8)::before {
+    --float-duration: 10.8s;
+    --float-delay: -2.1s;
+    --float-start-x: 4px;
+    --float-end-x: -2px;
+    --float-start-y: -6px;
+    --float-end-y: 3px;
+    --float-end-scale: 1.04;
+}
+
+.skill-card:nth-child(9)::before {
+    --float-duration: 7.7s;
+    --float-delay: -4.7s;
+    --float-start-x: -2px;
+    --float-end-x: 3px;
+    --float-start-y: -4px;
+    --float-end-y: 7px;
+    --float-end-scale: 1.08;
+}
+
+.skill-card > * {
+    position: relative;
+    z-index: 1;
+}
+
+.skill-card--html {
+    --skill-background: url("../assets/logo%20skill/html%20logo.png");
+}
+
+.skill-card--css {
+    --skill-background: url("../assets/logo%20skill/css%20logo.png");
+}
+
+.skill-card--javascript {
+    --skill-background: url("../assets/logo%20skill/javascript%20logo.png");
+}
+
+.skill-card--godot {
+    --skill-background: url("../assets/logo%20skill/godot%20logo.png");
+}
+
+.skill-card--kotlin {
+    --skill-background: url("../assets/logo%20skill/kotlin%20logo.png");
+}
+
+.skill-card--flutter {
+    --skill-background: url("../assets/logo%20skill/flutter%20logo.png");
+}
+
+.skill-card--java {
+    --skill-background: url("../assets/logo%20skill/java%20logo.png");
+}
+
+.skill-card--nextjs {
+    --skill-background: url("../assets/logo%20skill/nextjs%20logo.png");
+}
+
+.skill-card--python {
+    --skill-background: url("../assets/logo%20skill/python%20logo.png");
+}
+
 
 
 .skill-card:hover {
@@ -964,34 +1284,82 @@ a {
         inset 0 1px 1px rgba(120, 200, 255, 0.18);
 }
 
+.skill-card:hover::before {
+    opacity: 1;
+}
 
 
 
 
 .skill-card small {
-    color: #4dc8f5;
+    max-width: 78%;
+    color: #ffffff;
 
     font-weight: 600;
+
+    -webkit-text-stroke: 0.35px rgba(0, 8, 18, 0.8);
+    text-shadow: 0 1px 5px rgba(0, 0, 0, 0.9);
+}
+
+.skill-icon {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+
+    width: 48px;
+    height: 48px;
+
+    display: grid;
+    place-items: center;
+
+    border: 1px solid rgba(115, 193, 255, 0.2);
+    border-radius: 14px;
+    background: rgba(4, 25, 48, 0.48);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.skill-icon img {
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
 }
 
 
 
 
 .skill-card h3 {
-    font-size: 30px;
+    max-width: 78%;
+    font-size: clamp(22px, 2.2vw, 30px);
 
     margin: 55px 0 16px;
 
-    color: #e8f4ff;
+    color: #ffffff;
+
+    -webkit-text-stroke: 0.55px rgba(0, 8, 18, 0.9);
+    text-shadow:
+        -1px -1px 0 rgba(0, 8, 18, 0.8),
+        1px -1px 0 rgba(0, 8, 18, 0.8),
+        -1px 1px 0 rgba(0, 8, 18, 0.8),
+        1px 1px 0 rgba(0, 8, 18, 0.8),
+        0 2px 9px rgba(0, 0, 0, 0.9);
 }
 
 
 
 
 .skill-card p {
-    color: rgba(200, 228, 248, 0.72);
+    max-width: 78%;
+    color: #ffffff;
 
     line-height: 1.7;
+
+    -webkit-text-stroke: 0.4px rgba(0, 8, 18, 0.9);
+    text-shadow:
+        -0.75px -0.75px 0 rgba(0, 8, 18, 0.8),
+        0.75px -0.75px 0 rgba(0, 8, 18, 0.8),
+        -0.75px 0.75px 0 rgba(0, 8, 18, 0.8),
+        0.75px 0.75px 0 rgba(0, 8, 18, 0.8),
+        0 2px 7px rgba(0, 0, 0, 0.9);
 }
 
 
@@ -1030,6 +1398,139 @@ a {
     gap: 20px;
 }
 
+#projects .project-grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0;
+    overflow: hidden;
+    padding: 20px 0;
+    perspective: 1200px;
+}
+
+#projects .project-card {
+    grid-area: 1 / 1;
+    width: 70%;
+    justify-self: center;
+    opacity: 0;
+    transform: translateX(150%) scale(0.76);
+    transition:
+        transform 1.3s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 1.3s ease,
+        filter 1.3s ease;
+    will-change: transform, opacity;
+}
+
+#projects .project-card.is-center {
+    z-index: 3;
+    opacity: 1;
+    filter: none;
+    transform: translateX(0) scale(1.06);
+}
+
+#projects .project-card.is-left {
+    z-index: 2;
+    opacity: 0.78;
+    filter: brightness(0.68);
+    transform: translateX(-72%) scale(0.84);
+}
+
+#projects .project-card.is-right {
+    z-index: 2;
+    opacity: 0.78;
+    filter: brightness(0.68);
+    transform: translateX(72%) scale(0.84);
+}
+
+#projects .project-card.is-hidden {
+    z-index: 0;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(150%) scale(0.76);
+}
+
+#projects .project-carousel.is-moving-left .project-card.is-center {
+    z-index: 2;
+    opacity: 0.78;
+    filter: brightness(0.68);
+    transform: translateX(-72%) scale(0.84);
+}
+
+#projects .project-carousel.is-moving-left .project-card.is-right {
+    z-index: 3;
+    opacity: 1;
+    filter: none;
+    transform: translateX(0) scale(1.06);
+}
+
+#projects .project-carousel.is-moving-left .project-card.is-left {
+    z-index: 0;
+    opacity: 0;
+    transform: translateX(-150%) scale(0.76);
+}
+
+#projects .project-carousel.is-moving-right .project-card.is-center {
+    z-index: 2;
+    opacity: 0.78;
+    filter: brightness(0.68);
+    transform: translateX(72%) scale(0.84);
+}
+
+#projects .project-carousel.is-moving-right .project-card.is-left {
+    z-index: 3;
+    opacity: 1;
+    filter: none;
+    transform: translateX(0) scale(1.06);
+}
+
+#projects .project-carousel.is-moving-right .project-card.is-right {
+    z-index: 0;
+    opacity: 0;
+    transform: translateX(150%) scale(0.76);
+}
+
+#projects .project-carousel.is-resetting .project-card {
+    transition: none !important;
+}
+
+.project-carousel-controls {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    left: 0;
+    z-index: 5;
+    display: flex;
+    justify-content: space-between;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+.carousel-control {
+    width: 44px;
+    height: 44px;
+    border: 1px solid rgba(115, 193, 255, 0.3);
+    border-radius: 50%;
+    color: #ffffff;
+    background: rgba(4, 25, 48, 0.8);
+    cursor: pointer;
+    font-size: 25px;
+    line-height: 1;
+    pointer-events: auto;
+    transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.carousel-control:hover {
+    border-color: #4ed1ff;
+    background: rgba(15, 66, 104, 0.9);
+    transform: scale(1.08);
+}
+
+.projects-action {
+    display: flex;
+    justify-content: center;
+    margin-top: 18px;
+}
+
 .project-card {
     position: relative;
     overflow: hidden;
@@ -1059,6 +1560,7 @@ a {
 }
 
 .project-image img {
+    display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -1096,6 +1598,7 @@ a {
     font-weight: 600;
 }
 
+.project-card h2,
 .project-card h3 {
     margin: 0 0 12px 0;
     font-size: 22px;
@@ -1191,6 +1694,10 @@ footer {
 footer strong {
     color:
         #ffffff;
+}
+
+footer strong span {
+    color: #39bfff;
 }
 
 
@@ -1298,6 +1805,15 @@ footer strong {
             1fr;
     }
 
+    #projects .project-card {
+        width: 86%;
+    }
+
+    .carousel-control {
+        width: 38px;
+        height: 38px;
+    }
+
     .scroll-indicator {
         left:
             7%;
@@ -1360,8 +1876,9 @@ footer strong {
         translateY(35px);
 
     transition:
-        opacity 0.8s ease,
-        transform 0.8s ease;
+        opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--reveal-delay, 0ms);
 }
 
 .reveal.visible {
@@ -1369,4 +1886,25 @@ footer strong {
 
     transform:
         translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        transition-delay: 0ms !important;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
 }

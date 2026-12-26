@@ -5,8 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>SOULL TEAM — Portfolio</title>
+    <meta name="description" content="Portfolio SOULL Team — web developer dan creative builder yang membuat website, aplikasi digital, serta game 2D dan 3D.">
+    <meta name="theme-color" content="#020b14">
 
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/style.css">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,14 +21,16 @@
 
 <body>
 
+    <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
+
     <!-- =========================
          NAVBAR
     ========================== -->
 
     <header class="navbar">
 
-        <a href="#home" class="logo" style="display: flex; align-items: center; gap: 10px;">
-            <img src="assets/logo.png" alt="SOULL Logo" style="height: 28px; width: auto; object-fit: contain;">
+        <a href="#home" class="logo">
+            <img src="assets/logo.png" alt="SOULL Logo">
             SOULL<span>.</span>
         </a>
 
@@ -43,7 +47,9 @@
         <button
             class="menu-button"
             id="menuButton"
-            aria-label="Open menu"
+            aria-label="Buka menu"
+            aria-controls="mobileNav"
+            aria-expanded="false"
         >
             <span></span>
             <span></span>
@@ -55,7 +61,7 @@
 
     <!-- MOBILE MENU -->
 
-    <div class="mobile-nav" id="mobileNav">
+    <nav class="mobile-nav" id="mobileNav" aria-label="Navigasi seluler">
 
         <a href="#home">Home</a>
         <a href="#about">About</a>
@@ -63,13 +69,14 @@
         <a href="#projects">Projects</a>
         <a href="#contact">Contact</a>
 
-    </div>
+    </nav>
 
 
     <!-- =========================
          HERO
     ========================== -->
 
+    <main id="main-content">
     <section
         id="home"
         class="hero"
@@ -160,8 +167,8 @@
 
                     <div class="profile-card">
 
-                        <div class="profile-avatar" style="overflow: hidden; padding: 2px;">
-                            <img src="assets/logo.png" alt="Profile" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">
+                        <div class="profile-avatar">
+                            <img src="assets/logo.png" alt="SOULL Team">
                         </div>
 
                         <h3>
@@ -231,16 +238,12 @@
 
             <div>
 
-                <p>
-                    Kami tertarik pada pengembangan website,
-                    aplikasi digital, desain interface,
-                    teknologi cloud, untuk efisiensi di dunia kerja.
-                    Serta dalam pengembangan game.
+                <p data-typewriter>
+                    <span class="typewriter-text" data-typewriter-text aria-hidden="true">Kami percaya bahwa teknologi seharusnya mempermudah, bukan merumitkan. Dengan memadukan rekayasa <em>website</em>, aplikasi digital, keindahan desain antarmuka, dan ketangguhan <em>cloud</em>, kami membangun solusi agar dunia kerja bergerak lebih ringan dan efisien. Di ruang kreatif yang sama, kami juga merangkai dunia interaktif melalui <em>game</em>.</span>
                 </p>
 
-                <p>
-                    Fokus kami adalah membuat sesuatu yang
-                    terlihat modern sekaligus nyaman digunakan dan efisien.
+                <p data-typewriter>
+                    <span class="typewriter-text" data-typewriter-text aria-hidden="true">Setiap karya kami lahir dari satu tujuan: tampil modern, nyaman digunakan, dan berdampak nyata.</span>
                 </p>
 
             </div>
@@ -273,9 +276,10 @@
 
         <div class="skills-grid">
 
-            <div class="skill-card">
+            <div class="skill-card skill-card--html">
 
                 <small>01</small>
+                <span class="skill-icon" aria-hidden="true"><img src="assets/logo%20skill/html%20logo.png" alt=""></span>
 
                 <h3>
                     HTML
@@ -289,9 +293,10 @@
             </div>
 
 
-            <div class="skill-card">
+            <div class="skill-card skill-card--css">
 
                 <small>02</small>
+                <span class="skill-icon" aria-hidden="true"><img src="assets/logo%20skill/css%20logo.png" alt=""></span>
 
                 <h3>
                     CSS
@@ -305,9 +310,10 @@
             </div>
 
 
-            <div class="skill-card">
+            <div class="skill-card skill-card--javascript">
 
                 <small>03</small>
+                <span class="skill-icon" aria-hidden="true"><img src="assets/logo%20skill/javascript%20logo.png" alt=""></span>
 
                 <h3>
                     JavaScript
@@ -321,9 +327,10 @@
             </div>
 
 
-            <div class="skill-card">
+            <div class="skill-card skill-card--godot">
 
                 <small>04</small>
+                <span class="skill-icon" aria-hidden="true"><img src="assets/logo%20skill/godot%20logo.png" alt=""></span>
 
                 <h3>
                     Godot
@@ -337,9 +344,10 @@
             </div>
 
 
-            <div class="skill-card">
+            <div class="skill-card skill-card--kotlin">
 
                 <small>05</small>
+                <span class="skill-icon" aria-hidden="true"><img src="assets/logo%20skill/kotlin%20logo.png" alt=""></span>
 
                 <h3>
                     Kotlin
@@ -353,9 +361,10 @@
             </div>
 
 
-            <div class="skill-card">
+            <div class="skill-card skill-card--flutter">
 
                 <small>06</small>
+                <span class="skill-icon" aria-hidden="true"><img src="assets/logo%20skill/flutter%20logo.png" alt=""></span>
 
                 <h3>
                     Flutter
@@ -369,9 +378,10 @@
             </div>
 
 
-            <div class="skill-card">
+            <div class="skill-card skill-card--java">
 
                 <small>07</small>
+                <span class="skill-icon" aria-hidden="true"><img src="assets/logo%20skill/java%20logo.png" alt=""></span>
 
                 <h3>
                     Java
@@ -385,9 +395,10 @@
             </div>
 
 
-            <div class="skill-card">
+            <div class="skill-card skill-card--nextjs">
 
                 <small>08</small>
+                <span class="skill-icon" aria-hidden="true"><img src="assets/logo%20skill/nextjs%20logo.png" alt=""></span>
 
                 <h3>
                     Next.JS
@@ -401,9 +412,10 @@
             </div>
 
 
-            <div class="skill-card">
+            <div class="skill-card skill-card--python">
 
                 <small>09</small>
+                <span class="skill-icon" aria-hidden="true"><img src="assets/logo%20skill/python%20logo.png" alt=""></span>
 
                 <h3>
                     Python
@@ -442,58 +454,92 @@
 
         </div>
 
-        <div class="project-grid">
-
-            <article class="project-card">
-                <div class="project-image">
-                    <img src="assets/project_umkm.png" alt="Stock UMKM">
-                </div>
-                <div class="project-content">
-                    <div class="project-header">
-                        <small>UMKM APP</small>
-                        <div class="project-number">01</div>
+        <div
+            class="project-carousel"
+            data-project-carousel
+            role="region"
+            aria-roledescription="carousel"
+            aria-label="Project pilihan"
+        >
+            <div class="project-grid" tabindex="0" aria-label="Daftar project" aria-live="off">
+                <article class="project-card">
+                    <div class="project-image">
+                        <img src="assets/project_umkm.png" alt="Dashboard aplikasi Stock UMKM" loading="lazy" decoding="async">
                     </div>
-                    <h3>Stock UMKM</h3>
-                    <p>
-                        Sistem pengelolaan stok barang untuk bisnis UMKM dengan dashboard lengkap.
-                    </p>
-                </div>
-            </article>
-
-
-            <article class="project-card">
-                <div class="project-image">
-                    <img src="assets/project_kasir_pos.png" alt="POS Kasir">
-                </div>
-                <div class="project-content">
-                    <div class="project-header">
-                        <small>POINT OF SALE</small>
-                        <div class="project-number">02</div>
+                    <div class="project-content">
+                        <div class="project-header">
+                            <small>UMKM APP</small>
+                            <div class="project-number">01</div>
+                        </div>
+                        <h3>Stock UMKM</h3>
+                        <p>
+                            Sistem pengelolaan stok barang untuk bisnis UMKM dengan dashboard lengkap.
+                        </p>
                     </div>
-                    <h3>POS Kasir</h3>
-                    <p>
-                        Aplikasi kasir untuk manajemen penjualan dan pencatatan transaksi harian.
-                    </p>
-                </div>
-            </article>
+                </article>
 
-
-            <article class="project-card">
-                <div class="project-image">
-                    <img src="assets/project_financial.png" alt="Financial App">
-                </div>
-                <div class="project-content">
-                    <div class="project-header">
-                        <small>FINANCE APP</small>
-                        <div class="project-number">03</div>
+                <article class="project-card">
+                    <div class="project-image">
+                        <img src="assets/project_kasir_pos.png" alt="Antarmuka aplikasi POS Kasir" loading="lazy" decoding="async">
                     </div>
-                    <h3>Financial App</h3>
-                    <p>
-                        Aplikasi pencatatan keuangan dengan laporan analitik yang interaktif.
-                    </p>
-                </div>
-            </article>
+                    <div class="project-content">
+                        <div class="project-header">
+                            <small>POINT OF SALE</small>
+                            <div class="project-number">02</div>
+                        </div>
+                        <h3>POS Kasir</h3>
+                        <p>
+                            Aplikasi kasir untuk manajemen penjualan dan pencatatan transaksi harian.
+                        </p>
+                    </div>
+                </article>
 
+                <article class="project-card">
+                    <div class="project-image">
+                        <img src="assets/project_financial.png" alt="Dashboard aplikasi Financial App" loading="lazy" decoding="async">
+                    </div>
+                    <div class="project-content">
+                        <div class="project-header">
+                            <small>FINANCE APP</small>
+                            <div class="project-number">03</div>
+                        </div>
+                        <h3>Financial App</h3>
+                        <p>
+                            Aplikasi pencatatan keuangan dengan laporan analitik yang interaktif.
+                        </p>
+                    </div>
+                </article>
+            </div>
+
+            <div class="project-carousel-controls">
+                <button
+                    class="carousel-control"
+                    type="button"
+                    data-project-previous
+                    aria-label="Project sebelumnya"
+                >
+                    &lsaquo;
+                </button>
+                <button
+                    class="carousel-control"
+                    type="button"
+                    data-project-next
+                    aria-label="Project berikutnya"
+                >
+                    &rsaquo;
+                </button>
+            </div>
+        </div>
+
+        <div class="projects-action">
+            <a
+                class="btn"
+                href="pages/projects/index.html"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                Lihat semua Projek kami&gt;&gt;
+            </a>
         </div>
 
     </section>
@@ -520,7 +566,7 @@
             </h2>
 
             <a
-                href="mailto:youremail@example.com"
+                href="mailto:soullteams@gmail.com"
                 class="btn contact-button"
             >
                 Contact Me
@@ -530,6 +576,8 @@
 
     </section>
 
+    </main>
+
 
     <!-- =========================
          FOOTER
@@ -538,7 +586,7 @@
     <footer>
 
         <strong>
-            SOULLTeam<span>.</span>
+        SOULLTeam<span>.</span>
         </strong>
 
         <p>
@@ -548,7 +596,7 @@
     </footer>
 
 
-    <script src="script.js"></script>
+    <script src="js/script.js"></script>
 
 </body>
 </html>
