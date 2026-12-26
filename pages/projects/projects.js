@@ -11,15 +11,11 @@ function applyTheme(theme) {
     }
 
     themeToggleButtons.forEach(button => {
-        button.setAttribute("aria-pressed", String(isDark));
+        button.setAttribute("aria-checked", String(isDark));
         button.setAttribute(
             "aria-label",
-            isDark ? "Ubah ke mode terang" : "Ubah ke mode gelap"
+            isDark ? "Nonaktifkan mode gelap" : "Aktifkan mode gelap"
         );
-        const label = button.querySelector("[data-theme-label]");
-        if (label) {
-            label.textContent = isDark ? "Light Mode" : "Dark Mode";
-        }
     });
 }
 
