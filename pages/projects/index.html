@@ -6,10 +6,10 @@
 
     <title>ALL Products — SOULL TEAM</title>
     <meta name="description" content="Jelajahi semua Products SOULL Team: aplikasi stok UMKM, POS Kasir, dan Financial App.">
-    <meta name="theme-color" content="#f5f8fc">
+    <meta name="theme-color" content="#020b14">
 
-    <link rel="stylesheet" href="../../css/style.css">
-    <link rel="stylesheet" href="projects.css">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/pages/projects/projects.css">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,12 +22,13 @@
     <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
 
     <header class="navbar">
-        <a href="../../index.html#home" class="logo">
-            <img src="../../assets/logo.png" alt="SOULL Logo">
+        <a href="/" class="logo">
+            <img src="/assets/logo.png" alt="SOULL Logo">
             SOULL<span>.</span>
         </a>
 
         <nav class="desktop-nav" aria-label="Navigasi utama">
+            <a href="/">Home</a>
             <a href="#all-projects" class="active" aria-current="location">Projects</a>
             <div class="nav-auth" data-auth-nav></div>
         </nav>
@@ -46,6 +47,7 @@
     </header>
 
     <nav class="mobile-nav" id="mobileNav" aria-label="Navigasi seluler">
+        <a href="/">Home</a>
         <a href="#all-projects" class="active" aria-current="location">Projects</a>
         <div class="nav-auth" data-auth-nav></div>
     </nav>
@@ -69,7 +71,7 @@
                         data-project-image
                         aria-label="Lihat gambar penuh Stock UMKM"
                     >
-                        <img src="../../assets/project_umkm.png" alt="Dashboard aplikasi Stock UMKM" loading="lazy" decoding="async" draggable="false">
+                        <img src="/assets/project_umkm.png" alt="Dashboard aplikasi Stock UMKM" loading="lazy" decoding="async" draggable="false">
                     </button>
                     <div class="project-content">
                         <div class="project-header">
@@ -77,27 +79,31 @@
                             <div class="project-number">01</div>
                         </div>
                         <h2>Stock UMKM</h2>
-                        <p>
+                        <p class="project-description">
                             Sistem pengelolaan stok barang untuk bisnis UMKM dengan
                             dashboard lengkap agar pemantauan persediaan lebih praktis.
                         </p>
                         <div class="project-cart">
+                            <div class="project-price" data-project-price>
+                                <span>Harga</span>
+                                <strong>Rp 13.000</strong>
+                            </div>
                             <div class="project-cart-actions">
                                 <a
                                     class="project-action project-action--view"
-                                    href="../apk/stok-umkm/index.html"
+                                    href="/pages/apk/stok-umkm/index.html"
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     aria-label="Lihat rincian Stock UMKM"
                                 >
-                                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                                         <path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z"></path>
                                         <circle cx="12" cy="12" r="2.7"></circle>
                                     </svg>
                                     <span>View</span>
                                 </a>
                                 <button class="project-action project-action--buy" type="button" disabled aria-label="Pembelian Stock UMKM belum tersedia">
-                                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                                         <path d="M3 4h2l2.2 11.1a2 2 0 0 0 2 1.6h8.4a2 2 0 0 0 1.9-1.4L21 9H6"></path>
                                         <circle cx="10" cy="20" r="1"></circle>
                                         <circle cx="18" cy="20" r="1"></circle>
@@ -105,10 +111,6 @@
                                     <span>Beli aplikasi</span>
                                 </button>
                             </div>
-                            <p class="project-price" data-project-price>
-                                <span>Harga</span>
-                                <strong>Rp 13.000</strong>
-                            </p>
                         </div>
                     </div>
                 </article>
@@ -120,7 +122,7 @@
                         data-project-image
                         aria-label="Lihat gambar penuh POS Kasir"
                     >
-                        <img src="../../assets/project_kasir_pos.png" alt="Antarmuka aplikasi POS Kasir" loading="lazy" decoding="async" draggable="false">
+                        <img src="/assets/project_kasir_pos.png" alt="Antarmuka aplikasi POS Kasir" loading="lazy" decoding="async" draggable="false">
                     </button>
                     <div class="project-content">
                         <div class="project-header">
@@ -128,27 +130,31 @@
                             <div class="project-number">02</div>
                         </div>
                         <h2>POS Kasir</h2>
-                        <p>
+                        <p class="project-description">
                             Aplikasi kasir untuk membantu manajemen penjualan dan
                             pencatatan transaksi harian.
                         </p>
                         <div class="project-cart">
+                            <div class="project-price" data-project-price>
+                                <span>Harga</span>
+                                <strong class="is-soon">Harga segera</strong>
+                            </div>
                             <div class="project-cart-actions">
                                 <a
                                     class="project-action project-action--view"
-                                    href="../apk/pos-kasir/index.html"
+                                    href="/pages/apk/pos-kasir/index.html"
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     aria-label="Lihat rincian POS Kasir"
                                 >
-                                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                                         <path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z"></path>
                                         <circle cx="12" cy="12" r="2.7"></circle>
                                     </svg>
                                     <span>View</span>
                                 </a>
                                 <button class="project-action project-action--buy" type="button" disabled aria-label="Pembelian POS Kasir belum tersedia">
-                                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                                         <path d="M3 4h2l2.2 11.1a2 2 0 0 0 2 1.6h8.4a2 2 0 0 0 1.9-1.4L21 9H6"></path>
                                         <circle cx="10" cy="20" r="1"></circle>
                                         <circle cx="18" cy="20" r="1"></circle>
@@ -156,10 +162,6 @@
                                     <span>Beli aplikasi</span>
                                 </button>
                             </div>
-                            <p class="project-price" data-project-price>
-                                <span>Harga</span>
-                                <strong>Harga segera</strong>
-                            </p>
                         </div>
                     </div>
                 </article>
@@ -171,7 +173,7 @@
                         data-project-image
                         aria-label="Lihat gambar penuh Financial App"
                     >
-                        <img src="../../assets/project_financial.png" alt="Dashboard aplikasi Financial App" loading="lazy" decoding="async" draggable="false">
+                        <img src="/assets/project_financial.png" alt="Dashboard aplikasi Financial App" loading="lazy" decoding="async" draggable="false">
                     </button>
                     <div class="project-content">
                         <div class="project-header">
@@ -179,27 +181,31 @@
                             <div class="project-number">03</div>
                         </div>
                         <h2>Financial App</h2>
-                        <p>
+                        <p class="project-description">
                             Aplikasi pencatatan keuangan dengan laporan analitik
                             interaktif untuk membantu memahami kondisi finansial.
                         </p>
                         <div class="project-cart">
+                            <div class="project-price" data-project-price>
+                                <span>Harga</span>
+                                <strong class="is-soon">Harga segera</strong>
+                            </div>
                             <div class="project-cart-actions">
                                 <a
                                     class="project-action project-action--view"
-                                    href="../apk/financial-app/index.html"
+                                    href="/pages/apk/financial-app/index.html"
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     aria-label="Lihat rincian Financial App"
                                 >
-                                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                                         <path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z"></path>
                                         <circle cx="12" cy="12" r="2.7"></circle>
                                     </svg>
                                     <span>View</span>
                                 </a>
                                 <button class="project-action project-action--buy" type="button" disabled aria-label="Pembelian Financial App belum tersedia">
-                                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                                         <path d="M3 4h2l2.2 11.1a2 2 0 0 0 2 1.6h8.4a2 2 0 0 0 1.9-1.4L21 9H6"></path>
                                         <circle cx="10" cy="20" r="1"></circle>
                                         <circle cx="18" cy="20" r="1"></circle>
@@ -207,10 +213,6 @@
                                     <span>Beli aplikasi</span>
                                 </button>
                             </div>
-                            <p class="project-price" data-project-price>
-                                <span>Harga</span>
-                                <strong>Harga segera</strong>
-                            </p>
                         </div>
                     </div>
                 </article>
@@ -240,12 +242,12 @@
     </dialog>
 
     <footer>
-        <strong><a href="../../index.html#home">SOULLTeam<span>.</span></a></strong>
+        <strong><a href="/">SOULLTeam<span>.</span></a></strong>
         <p>© 2026 Soull Team</p>
     </footer>
 
-    <script src="../../js/script.js"></script>
-    <script src="../../js/auth-nav.js"></script>
-    <script src="projects.js"></script>
+    <script src="/js/script.js"></script>
+    <script src="/js/auth-nav.js"></script>
+    <script src="/pages/projects/projects.js"></script>
 </body>
 </html>
