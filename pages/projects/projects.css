@@ -733,3 +733,228 @@ html:not([data-theme="dark"]) .projects-page .nav-auth-logout:hover {
         font-size: 11px;
     }
 }
+
+/* ==================================================
+   STORE CHECKOUT DIALOG
+================================================== */
+
+.store-checkout-dialog {
+    width: min(92vw, 480px);
+    margin: auto;
+    padding: 0;
+    border: 1px solid var(--proj-card-border);
+    border-radius: 20px;
+    background: var(--proj-card-bg);
+    color: var(--proj-text);
+    box-shadow: 0 28px 80px rgba(0, 0, 0, 0.35);
+    overflow: hidden;
+}
+
+.store-checkout-dialog::backdrop {
+    background: rgba(2, 11, 20, 0.65);
+    backdrop-filter: blur(6px);
+}
+
+.store-checkout-card {
+    padding: 24px;
+}
+
+.store-checkout-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--proj-cart-border);
+}
+
+.store-checkout-header small {
+    display: block;
+    color: var(--proj-accent);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+}
+
+.store-checkout-header h3 {
+    margin: 4px 0 0;
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--proj-text);
+}
+
+.store-checkout-close {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid var(--proj-cart-border);
+    background: transparent;
+    color: var(--proj-text);
+    font-size: 20px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.co-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.co-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.co-field span {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--proj-muted);
+}
+
+.co-field input,
+.co-field select {
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--proj-cart-border);
+    background: var(--proj-cart-bg);
+    color: var(--proj-text);
+    font-family: inherit;
+    font-size: 13px;
+}
+
+.co-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 16px;
+    border-radius: 10px;
+    border: none;
+    background: var(--proj-buy-bg);
+    color: var(--proj-buy-text);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.co-btn-primary:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.co-btn-full {
+    width: 100%;
+    margin-top: 4px;
+}
+
+.co-alert {
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: rgba(220, 38, 38, 0.12);
+    border: 1px solid rgba(220, 38, 38, 0.35);
+    color: #ef4444;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.co-alert.is-hidden {
+    display: none;
+}
+
+.co-summary {
+    margin: 0 0 12px;
+    font-size: 13.5px;
+    line-height: 1.65;
+    color: var(--proj-muted);
+}
+
+.co-subheading {
+    margin: 14px 0 8px;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--proj-accent);
+}
+
+.co-features {
+    margin: 0 0 16px;
+    padding-left: 18px;
+    font-size: 13px;
+    color: var(--proj-text);
+    line-height: 1.6;
+}
+
+.co-footer-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 14px;
+    border-top: 1px solid var(--proj-cart-border);
+}
+
+.co-price-big {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--proj-text);
+}
+
+.co-receipt {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.co-status {
+    padding: 8px 12px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: center;
+}
+
+.co-status.is-paid {
+    background: rgba(13, 148, 136, 0.14);
+    color: #0d9488;
+}
+
+.co-status.is-pending {
+    background: rgba(217, 119, 6, 0.14);
+    color: #d97706;
+}
+
+.co-invoice-code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 15px;
+    font-weight: 800;
+    text-align: center;
+    padding: 10px;
+    border-radius: 10px;
+    background: var(--proj-cart-bg);
+    border: 1px dashed var(--proj-cart-border);
+}
+
+.co-bank-box {
+    padding: 14px;
+    border-radius: 12px;
+    background: var(--proj-cart-bg);
+    border: 1px solid var(--proj-cart-border);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.co-mono {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.co-note {
+    margin: 4px 0 0;
+    font-size: 12px;
+    line-height: 1.55;
+    color: var(--proj-muted);
+}

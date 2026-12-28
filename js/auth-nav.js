@@ -47,8 +47,17 @@
         container.append(loginLink, registerLink);
     }
 
-    function renderUser(container, user) {
+    function renderUser(container, user, isAdmin) {
         container.innerHTML = "";
+
+        if (isAdmin) {
+            const adminLink = document.createElement("a");
+            adminLink.href = "/admin";
+            adminLink.className = "nav-admin-link";
+            adminLink.title = "Buka Panel Admin SOULL";
+            adminLink.textContent = "Admin";
+            container.append(adminLink);
+        }
 
         const pill = document.createElement("a");
         pill.href = "/account";
@@ -85,7 +94,9 @@
         .then(res => (res.ok ? res.json() : null))
         .then(data => {
             if (data && data.authenticated && data.user) {
-                containers.forEach(c => renderUser(c, data.user));
+                const role = String(data.user.role || "").toLowerCase();
+                const isAdmin = Boolean(data.is_admin) || role === "admin" || role === "super_admin";
+                containers.forEach(c => renderUser(c, data.user, isAdmin));
             }
         })
         .catch(() => {

@@ -1,12 +1,17 @@
 {
   "name": "soulteam-portfolio",
   "version": "1.0.0",
-  "description": "SOULL TEAM portfolio with authentication, account management, PostgreSQL backend, and Docker setup.",
+  "description": "SOULL TEAM unified portfolio, store, and Admin Console with hardened Node.js/Express/PostgreSQL backend and Docker setup.",
   "type": "commonjs",
   "main": "server/index.js",
   "scripts": {
     "start": "node server/index.js",
-    "dev": "node --watch server/index.js"
+    "dev": "node --watch server/index.js",
+    "admin:install": "npm --prefix admin ci",
+    "admin:dev": "npm --prefix admin run dev",
+    "admin:build": "npm --prefix admin run build",
+    "build": "npm --prefix admin run build",
+    "admin:seed": "node server/scripts/create-admin.js"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",

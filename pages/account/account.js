@@ -130,6 +130,13 @@
         heroUsername.textContent = `@${user.username}`;
         heroEmail.textContent = user.email;
 
+        const adminPanelLink = document.getElementById("adminPanelLink");
+        if (adminPanelLink) {
+            const role = String(user.role || "").toLowerCase();
+            const isAdmin = role === "admin" || role === "super_admin";
+            adminPanelLink.classList.toggle("is-hidden", !isAdmin);
+        }
+
         if (user.bio) {
             heroBio.textContent = user.bio;
             heroBio.classList.remove("is-hidden");

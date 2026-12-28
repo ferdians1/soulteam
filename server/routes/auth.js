@@ -4,6 +4,7 @@ const bcrypt = require("bcryptjs");
 const { pool } = require("../db");
 const {
     COOKIE_NAME,
+    isAdminRole,
     hashToken,
     getCookieOptions,
     sanitizeUser,
@@ -21,6 +22,7 @@ const AVATAR_COLORS = ["#17baff", "#39bfff", "#0ea5e9", "#6366f1", "#14b8a6", "#
 const authLimiter = rateLimit({
     windowMs: 15 * 60 * 1000,
     max: 25,
+    keyPrefix: "auth",
     message: "Terlalu banyak percobaan autentikasi. Silakan tunggu beberapa menit."
 });
 
@@ -87,7 +89,7 @@ router.post("/register", authLimiter, async (req, res) => {
         const insertResult = await pool.query(
             `INSERT INTO users (id, full_name, username, email, password_hash, avatar_color, last_login_at)
              VALUES ($1, $2, $3, $4, $5, $6, NOW())
-             RETURNING id, full_name, username, email, role, bio, phone, organization, website, avatar_url, avatar_color, last_login_at, created_at, updated_at`,
+             RETURNING id, full_name, username, email, role, is_active, bio, phone, organization, website, avatar_url, avatar_color, last_login_at, created_at, updated_at`,
             [userId, fullName, username, email, passwordHash, avatarColor]
         );
 
@@ -104,7 +106,8 @@ router.post("/register", authLimiter, async (req, res) => {
         res.cookie(COOKIE_NAME, session.token, getCookieOptions(session.ttlMs));
         return res.status(201).json({
             message: "Pendaftaran berhasil. Selamat datang di SOULL TEAM!",
-            user
+            user,
+            is_admin: isAdminRole(user.role)
         });
     } catch (err) {
         if (err && err.code === "23505") {
@@ -132,7 +135,7 @@ router.post("/login", authLimiter, async (req, res) => {
         }
 
         const result = await pool.query(
-            `SELECT id, full_name, username, email, password_hash, role, bio, phone, organization, website, avatar_url, avatar_color, last_login_at, created_at, updated_at
+            `SELECT id, full_name, username, email, password_hash, role, is_active, bio, phone, organization, website, avatar_url, avatar_color, last_login_at, created_at, updated_at
              FROM users
              WHERE LOWER(email) = LOWER($1) OR LOWER(username) = LOWER($1)
              LIMIT 1`,
@@ -146,6 +149,12 @@ router.post("/login", authLimiter, async (req, res) => {
         }
 
         const row = result.rows[0];
+        if (row.is_active === false) {
+            return res.status(403).json({
+                error: "Akun Anda sedang dinonaktifkan oleh administrator."
+            });
+        }
+
         const isMatch = await bcrypt.compare(password, row.password_hash);
         if (!isMatch) {
             return res.status(401).json({
@@ -168,10 +177,12 @@ router.post("/login", authLimiter, async (req, res) => {
             req
         });
 
+        const user = sanitizeUser(row);
         res.cookie(COOKIE_NAME, session.token, getCookieOptions(session.ttlMs));
         return res.status(200).json({
             message: "Berhasil masuk.",
-            user: sanitizeUser(row)
+            user,
+            is_admin: isAdminRole(user.role)
         });
     } catch (err) {
         console.error("[auth/login] Error:", err.message);
@@ -210,9 +221,13 @@ router.post("/logout", async (req, res) => {
 
 router.get("/me", (req, res) => {
     if (!req.user) {
-        return res.status(200).json({ authenticated: false, user: null });
+        return res.status(200).json({ authenticated: false, is_admin: false, user: null });
     }
-    return res.status(200).json({ authenticated: true, user: req.user });
+    return res.status(200).json({
+        authenticated: true,
+        is_admin: isAdminRole(req.user.role),
+        user: req.user
+    });
 });
 
 module.exports = router;

@@ -36,6 +36,15 @@ services:
       POSTGRES_USER: ${POSTGRES_USER:-fadb}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-wokeh123}
       COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+      ADMIN_USERNAME: ${ADMIN_USERNAME:-admin}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      ADMIN_FULL_NAME: ${ADMIN_FULL_NAME:-Admin SOULL Team}
+      ADMIN_ROLES: ${ADMIN_ROLES:-admin,super_admin}
+      MAX_PACKAGE_MB: ${MAX_PACKAGE_MB:-100}
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-}
+    volumes:
+      - soulteam_uploads:/app/storage/uploads
     ports:
       - "${SOULTEAM_PORT:-3080}:3000"
     networks:
@@ -43,6 +52,7 @@ services:
 
 volumes:
   soulteam_pgdata:
+  soulteam_uploads:
 
 networks:
   soulteam_net:

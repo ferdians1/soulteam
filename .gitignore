@@ -1,4 +1,8 @@
 node_modules/
+admin/node_modules/
+admin/dist/
+storage/uploads/
 .env
 *.log
+*.tsbuildinfo
 .DS_Store

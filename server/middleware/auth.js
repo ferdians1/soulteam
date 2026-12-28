@@ -5,6 +5,21 @@ const COOKIE_NAME = "soulteam_session";
 const DEFAULT_SESSION_MS = 24 * 60 * 60 * 1000;
 const REMEMBER_SESSION_MS = 30 * 24 * 60 * 60 * 1000;
 
+function getAdminRoles() {
+    const raw = String(process.env.ADMIN_ROLES || "admin,super_admin");
+    return raw
+        .split(",")
+        .map(role => role.trim().toLowerCase())
+        .filter(Boolean);
+}
+
+function isAdminRole(role) {
+    if (!role || typeof role !== "string") {
+        return false;
+    }
+    return getAdminRoles().includes(role.trim().toLowerCase());
+}
+
 function hashToken(token) {
     return crypto.createHash("sha256").update(token).digest("hex");
 }
@@ -45,6 +60,7 @@ function sanitizeUser(row) {
         username: row.username,
         email: row.email,
         role: row.role,
+        is_active: row.is_active !== false,
         bio: row.bio || "",
         phone: row.phone || "",
         organization: row.organization || "",
@@ -92,6 +108,27 @@ async function logActivity({ userId, action, description, req }) {
     }
 }
 
+async function logAdminAudit({ req, action, entityType, entityId = "", details = {} }) {
+    try {
+        await pool.query(
+            `INSERT INTO admin_audit_logs (id, admin_id, admin_username, action, entity_type, entity_id, details, ip_address)
+             VALUES ($1, $2, $3, $4, $5, $6, $7::jsonb, $8)`,
+            [
+                crypto.randomUUID(),
+                req.user ? req.user.id : null,
+                req.user ? req.user.username : "system",
+                String(action).slice(0, 80),
+                String(entityType).slice(0, 60),
+                String(entityId).slice(0, 120),
+                JSON.stringify(details || {}),
+                getClientIp(req)
+            ]
+        );
+    } catch (err) {
+        console.error("[audit] Failed to write admin audit log:", err.message);
+    }
+}
+
 async function attachSession(req, _res, next) {
     req.user = null;
     req.sessionId = null;
@@ -112,6 +149,7 @@ async function attachSession(req, _res, next) {
                 u.username,
                 u.email,
                 u.role,
+                u.is_active,
                 u.bio,
                 u.phone,
                 u.organization,
@@ -123,7 +161,7 @@ async function attachSession(req, _res, next) {
                 u.updated_at
              FROM user_sessions s
              INNER JOIN users u ON u.id = s.user_id
-             WHERE s.token_hash = $1 AND s.expires_at > NOW()
+             WHERE s.token_hash = $1 AND s.expires_at > NOW() AND u.is_active = TRUE
              LIMIT 1`,
             [tokenHash]
         );
@@ -159,7 +197,21 @@ function requireAuth(req, res, next) {
     return next();
 }
 
-function rateLimit({ windowMs = 15 * 60 * 1000, max = 20, message } = {}) {
+function requireAdmin(req, res, next) {
+    if (!req.user || !req.sessionId) {
+        return res.status(401).json({
+            error: "Autentikasi admin diperlukan. Silakan masuk melalui akun admin SOULL."
+        });
+    }
+    if (!isAdminRole(req.user.role)) {
+        return res.status(403).json({
+            error: `Akses ditolak. Akun @${req.user.username} memiliki role "${req.user.role}", bukan admin.`
+        });
+    }
+    return next();
+}
+
+function rateLimit({ windowMs = 15 * 60 * 1000, max = 20, message, keyPrefix = "" } = {}) {
     const store = new Map();
 
     const cleanup = setInterval(() => {
@@ -176,7 +228,7 @@ function rateLimit({ windowMs = 15 * 60 * 1000, max = 20, message } = {}) {
     }
 
     return (req, res, next) => {
-        const key = `${req.path}:${getClientIp(req)}`;
+        const key = `${keyPrefix}:${req.path}:${getClientIp(req)}`;
         const now = Date.now();
         let entry = store.get(key);
 
@@ -201,13 +253,17 @@ function rateLimit({ windowMs = 15 * 60 * 1000, max = 20, message } = {}) {
 
 module.exports = {
     COOKIE_NAME,
+    getAdminRoles,
+    isAdminRole,
     hashToken,
     getCookieOptions,
     getClientIp,
     sanitizeUser,
     createSession,
     logActivity,
+    logAdminAudit,
     attachSession,
     requireAuth,
+    requireAdmin,
     rateLimit
 };

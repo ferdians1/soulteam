@@ -1,6 +1,7 @@
 const fs = require("fs");
 const path = require("path");
 const { Pool, Client } = require("pg");
+const { runBootstrap } = require("./bootstrap");
 
 const DB_NAME_PATTERN = /^[a-zA-Z0-9_]+$/;
 
@@ -8,7 +9,7 @@ function getDbConfig(overrideDatabase) {
     if (process.env.DATABASE_URL && !overrideDatabase) {
         return {
             connectionString: process.env.DATABASE_URL,
-            max: 10,
+            max: 15,
             idleTimeoutMillis: 30000,
             connectionTimeoutMillis: 5000
         };
@@ -35,7 +36,7 @@ function getDbConfig(overrideDatabase) {
         user,
         password,
         database,
-        max: 10,
+        max: 15,
         idleTimeoutMillis: 30000,
         connectionTimeoutMillis: 5000
     };
@@ -60,6 +61,7 @@ pool.on("error", err => {
 });
 
 let schemaReady = false;
+let sessionCleanupTimer = null;
 
 async function ensureDatabaseExists() {
     const dbName = getTargetDatabaseName();
@@ -83,12 +85,36 @@ async function ensureDatabaseExists() {
     }
 }
 
+async function cleanupExpiredSessions() {
+    try {
+        const deleted = await pool.query("DELETE FROM user_sessions WHERE expires_at <= NOW()");
+        if (deleted.rowCount > 0) {
+            console.log(`[db] Cleaned up ${deleted.rowCount} expired session(s).`);
+        }
+    } catch (err) {
+        console.error("[db] Expired session cleanup error:", err.message);
+    }
+}
+
+function startMaintenanceSchedule() {
+    if (sessionCleanupTimer) {
+        return;
+    }
+    cleanupExpiredSessions();
+    sessionCleanupTimer = setInterval(cleanupExpiredSessions, 60 * 60 * 1000);
+    if (typeof sessionCleanupTimer.unref === "function") {
+        sessionCleanupTimer.unref();
+    }
+}
+
 async function applySchema() {
     const sqlPath = path.join(__dirname, "..", "db", "init.sql");
     const schemaSql = fs.readFileSync(sqlPath, "utf8");
     await pool.query(schemaSql);
     schemaReady = true;
     console.log("[db] Database schema verified.");
+    await runBootstrap(pool);
+    startMaintenanceSchedule();
 }
 
 async function wait(ms) {
